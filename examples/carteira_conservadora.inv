@@ -1,0 +1,43 @@
+/*
+ * Exemplo válido 2 - carteira conservadora
+ * Demonstra: expressões aritméticas, se/senao e imprimir com vários valores.
+ */
+carteira {
+    nome = "Reserva e Aposentadoria";
+    perfil = "conservador";
+    objetivo = "Preservar capital";
+    horizonte_temporal = 10 anos;
+
+    // aporte inicial de 50 mil + 12 aportes mensais de 2 mil
+    capital_total = 50000 + 2000 * 12;
+
+    alocacao {
+        renda_fixa = 100% - 30%;
+        fundos_imobiliarios = 20%;
+        acoes_nacionais = 10%;
+    }
+
+    restricoes {
+        volatilidade_maxima = 5%;
+        taxa_administrativa_maxima = 1%;
+    }
+
+    rebalanceamento {
+        frequencia = semestral;
+        tolerancia = 3%;
+        metodo = proporcional;
+    }
+
+    se (perfil == "conservador") {
+        imprimir("Perfil conservador: prioridade para renda fixa.");
+    } senao {
+        imprimir("Perfil com maior tolerância a risco.");
+    }
+
+    se (capital_total >= 70000) {
+        imprimir("Capital acima de 70 mil:", capital_total);
+    }
+
+    analisar;
+    gerar_relatorio;
+}

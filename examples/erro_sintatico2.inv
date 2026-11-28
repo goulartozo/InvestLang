@@ -1,0 +1,10 @@
+// Erro sintático: a condição do "se" precisa estar entre parênteses
+carteira {
+    capital_total = 50000;
+
+    se capital_total > 1000 {
+        imprimir("Capital suficiente");
+    }
+
+    analisar;
+}

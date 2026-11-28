@@ -1,0 +1,38 @@
+// Exemplo válido 3 - carteira agressiva
+// O programa está correto (léxico e sintaxe), mas a alocação soma 110%.
+// A análise aponta o problema no relatório.
+carteira {
+    nome = "Crescimento Acelerado";
+    perfil = "agressivo";
+    objetivo = "Maximizar retorno";
+    horizonte_temporal = 15 anos;
+    capital_total = 30000;
+
+    alocacao {
+        acoes_nacionais = 40%;
+        acoes_internacionais = 40%;
+        criptoativos = 20%;
+        renda_fixa = 10%;
+    }
+
+    restricoes {
+        volatilidade_maxima = 25%;
+
+        concentracao {
+            ativo_maximo = 20%;
+            setor_maximo = 40%;
+        }
+
+        geografico {
+            brasil = 50%;
+            desenvolvidos = 50%;
+        }
+    }
+
+    se (capital_total < 50000) {
+        imprimir("Atenção: capital menor que 50 mil para uma carteira agressiva.");
+    }
+
+    analisar;
+    gerar_relatorio;
+}

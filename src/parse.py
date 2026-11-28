@@ -13,6 +13,19 @@ except ImportError:
 
 start = "program"
 
+# lista com as mensagens de erro sintático encontradas
+syntax_errors = []
+
+
+# ==========================================
+# PRECEDÊNCIA DOS OPERADORES ARITMÉTICOS
+# ==========================================
+
+precedence = (
+    ("left", "PLUS", "MINUS"),
+    ("left", "TIMES", "DIVIDE"),
+)
+
 
 # ==========================================
 # PROGRAMA PRINCIPAL
@@ -77,7 +90,13 @@ def p_assignment(p):
 
 def p_key(p):
     """key : ID
-           | NOME
+           | field_name"""
+    p[0] = p[1]
+
+
+# campos reservados da carteira (podem ser usados como chave ou como valor)
+def p_field_name(p):
+    """field_name : NOME
            | PERFIL
            | OBJETIVO
            | HORIZONTE_TEMPORAL
@@ -121,7 +140,8 @@ def p_value_string(p):
 
 
 def p_value_identifier(p):
-    "value : ID"
+    """value : ID
+             | field_name"""
     p[0] = {
         "type": "identifier",
         "value": p[1]
@@ -134,6 +154,29 @@ def p_value_years(p):
         "type": "years",
         "value": p[1]
     }
+
+
+# ==========================================
+# EXPRESSÕES ARITMÉTICAS
+# ex.: capital_total = 80000 + 1500 * 12;
+# ==========================================
+
+def p_value_binop(p):
+    """value : value PLUS value
+             | value MINUS value
+             | value TIMES value
+             | value DIVIDE value"""
+    p[0] = {
+        "type": "binop",
+        "operator": p[2],
+        "left": p[1],
+        "right": p[3]
+    }
+
+
+def p_value_group(p):
+    "value : LPAREN value RPAREN"
+    p[0] = p[2]
 
 
 # ==========================================
@@ -173,11 +216,21 @@ def p_command(p):
 
 
 def p_command_print(p):
-    "command : IMPRIMIR LPAREN value RPAREN SEMICOLON"
+    "command : IMPRIMIR LPAREN value_list RPAREN SEMICOLON"
     p[0] = {
         "type": "print",
-        "value": p[3]
+        "values": p[3]
     }
+
+
+# lista de valores separados por vírgula: imprimir("Capital:", capital_total);
+def p_value_list(p):
+    """value_list : value_list COMMA value
+                  | value"""
+    if len(p) == 4:
+        p[0] = p[1] + [p[3]]
+    else:
+        p[0] = [p[1]]
 
 
 # ==========================================
@@ -189,7 +242,18 @@ def p_conditional(p):
     p[0] = {
         "type": "conditional",
         "condition": p[3],
-        "statements": p[6]
+        "statements": p[6],
+        "else_statements": []
+    }
+
+
+def p_conditional_else(p):
+    """conditional : SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE"""
+    p[0] = {
+        "type": "conditional",
+        "condition": p[3],
+        "statements": p[6],
+        "else_statements": p[10]
     }
 
 
@@ -223,12 +287,15 @@ def p_relational_operator(p):
 
 def p_error(p):
     if p:
-        print(
+        message = (
             f"Erro sintático: token inesperado "
             f"'{p.value}' na linha {p.lineno}"
         )
     else:
-        print("Erro sintático: fim inesperado do arquivo.")
+        message = "Erro sintático: fim inesperado do arquivo."
+
+    print(message)
+    syntax_errors.append(message)
 
 
 # ==========================================
