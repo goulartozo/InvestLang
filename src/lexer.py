@@ -37,6 +37,7 @@ reserved = {
     "gerar_relatorio": "GERAR_RELATORIO",
 
     "se": "SE",
+    "senao": "SENAO",
     "imprimir": "IMPRIMIR",
 
     "anos": "YEARS"
@@ -167,10 +168,12 @@ t_ignore = " \t\r"
 # ==========================================
 
 def t_error(t):
-    print(
+    message = (
         f"Erro léxico: caractere inesperado "
         f"'{t.value[0]}' na linha {t.lexer.lineno}"
     )
+    print(message)
+    t.lexer.errors.append(message)
     t.lexer.skip(1)
 
 
@@ -179,6 +182,14 @@ def t_error(t):
 # ==========================================
 
 lexer = lex.lex()
+lexer.errors = []
+
+
+def reset_lexer():
+    """Prepara o lexer para analisar um novo código."""
+    lexer.lineno = 1
+    lexer.errors = []
+    return lexer
 
 
 # ==========================================

@@ -1,0 +1,8 @@
+// Erro sintático: falta o ';' no final da linha 4
+carteira {
+    nome = "Carteira com erro";
+    capital_total = 50000
+    perfil = "moderado";
+
+    analisar;
+}

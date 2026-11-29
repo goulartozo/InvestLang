@@ -1,0 +1,11 @@
+// Erro léxico: os caracteres $ e @ não pertencem à linguagem
+carteira {
+    nome = "Carteira com erro";
+    capital_total = R$ 50000;
+
+    alocacao {
+        renda_fixa@ = 100%;
+    }
+
+    analisar;
+}

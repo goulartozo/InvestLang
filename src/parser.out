@@ -1,13 +1,5 @@
 Created by PLY version 3.11 (http://www.dabeaz.com/ply)
 
-Unused terminals:
-
-    COMMA
-    DIVIDE
-    MINUS
-    PLUS
-    TIMES
-
 Grammar
 
 Rule 0     S' -> program
@@ -22,89 +14,100 @@ Rule 8     statement -> command
 Rule 9     statement -> conditional
 Rule 10    assignment -> key ASSIGN value SEMICOLON
 Rule 11    key -> ID
-Rule 12    key -> NOME
-Rule 13    key -> PERFIL
-Rule 14    key -> OBJETIVO
-Rule 15    key -> HORIZONTE_TEMPORAL
-Rule 16    key -> CAPITAL_TOTAL
-Rule 17    key -> VOLATILIDADE_MAXIMA
-Rule 18    key -> TAXA_ADMINISTRATIVA_MAXIMA
-Rule 19    key -> ATIVO_MAXIMO
-Rule 20    key -> SETOR_MAXIMO
-Rule 21    key -> FREQUENCIA
-Rule 22    key -> TOLERANCIA
-Rule 23    key -> METODO
-Rule 24    value -> NUMBER
-Rule 25    value -> PERCENTAGE
-Rule 26    value -> STRING
-Rule 27    value -> ID
-Rule 28    value -> NUMBER YEARS
-Rule 29    section -> section_name LBRACE statements RBRACE
-Rule 30    section_name -> ALOCACAO
-Rule 31    section_name -> RESTRICOES
-Rule 32    section_name -> CONCENTRACAO
-Rule 33    section_name -> SETORIAL
-Rule 34    section_name -> GEOGRAFICO
-Rule 35    section_name -> REBALANCEAMENTO
-Rule 36    command -> ANALISAR SEMICOLON
-Rule 37    command -> GERAR_RELATORIO SEMICOLON
-Rule 38    command -> IMPRIMIR LPAREN value RPAREN SEMICOLON
-Rule 39    conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE
-Rule 40    expression -> key relational_operator value
-Rule 41    relational_operator -> EQ
-Rule 42    relational_operator -> NE
-Rule 43    relational_operator -> LT
-Rule 44    relational_operator -> GT
-Rule 45    relational_operator -> LE
-Rule 46    relational_operator -> GE
+Rule 12    key -> field_name
+Rule 13    field_name -> NOME
+Rule 14    field_name -> PERFIL
+Rule 15    field_name -> OBJETIVO
+Rule 16    field_name -> HORIZONTE_TEMPORAL
+Rule 17    field_name -> CAPITAL_TOTAL
+Rule 18    field_name -> VOLATILIDADE_MAXIMA
+Rule 19    field_name -> TAXA_ADMINISTRATIVA_MAXIMA
+Rule 20    field_name -> ATIVO_MAXIMO
+Rule 21    field_name -> SETOR_MAXIMO
+Rule 22    field_name -> FREQUENCIA
+Rule 23    field_name -> TOLERANCIA
+Rule 24    field_name -> METODO
+Rule 25    value -> NUMBER
+Rule 26    value -> PERCENTAGE
+Rule 27    value -> STRING
+Rule 28    value -> ID
+Rule 29    value -> field_name
+Rule 30    value -> NUMBER YEARS
+Rule 31    value -> value PLUS value
+Rule 32    value -> value MINUS value
+Rule 33    value -> value TIMES value
+Rule 34    value -> value DIVIDE value
+Rule 35    value -> LPAREN value RPAREN
+Rule 36    section -> section_name LBRACE statements RBRACE
+Rule 37    section_name -> ALOCACAO
+Rule 38    section_name -> RESTRICOES
+Rule 39    section_name -> CONCENTRACAO
+Rule 40    section_name -> SETORIAL
+Rule 41    section_name -> GEOGRAFICO
+Rule 42    section_name -> REBALANCEAMENTO
+Rule 43    command -> ANALISAR SEMICOLON
+Rule 44    command -> GERAR_RELATORIO SEMICOLON
+Rule 45    command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON
+Rule 46    value_list -> value_list COMMA value
+Rule 47    value_list -> value
+Rule 48    conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE
+Rule 49    conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE
+Rule 50    expression -> key relational_operator value
+Rule 51    relational_operator -> EQ
+Rule 52    relational_operator -> NE
+Rule 53    relational_operator -> LT
+Rule 54    relational_operator -> GT
+Rule 55    relational_operator -> LE
+Rule 56    relational_operator -> GE
 
 Terminals, with rules where they appear
 
-ALOCACAO             : 30
-ANALISAR             : 36
+ALOCACAO             : 37
+ANALISAR             : 43
 ASSIGN               : 10
-ATIVO_MAXIMO         : 19
-CAPITAL_TOTAL        : 16
+ATIVO_MAXIMO         : 20
+CAPITAL_TOTAL        : 17
 CARTEIRA             : 2
-COMMA                : 
-CONCENTRACAO         : 32
-DIVIDE               : 
-EQ                   : 41
-FREQUENCIA           : 21
-GE                   : 46
-GEOGRAFICO           : 34
-GERAR_RELATORIO      : 37
-GT                   : 44
-HORIZONTE_TEMPORAL   : 15
-ID                   : 11 27
-IMPRIMIR             : 38
-LBRACE               : 2 29 39
-LE                   : 45
-LPAREN               : 38 39
-LT                   : 43
-METODO               : 23
-MINUS                : 
-NE                   : 42
-NOME                 : 12
-NUMBER               : 24 28
-OBJETIVO             : 14
-PERCENTAGE           : 25
-PERFIL               : 13
-PLUS                 : 
-RBRACE               : 2 29 39
-REBALANCEAMENTO      : 35
-RESTRICOES           : 31
-RPAREN               : 38 39
-SE                   : 39
-SEMICOLON            : 10 36 37 38
-SETORIAL             : 33
-SETOR_MAXIMO         : 20
-STRING               : 26
-TAXA_ADMINISTRATIVA_MAXIMA : 18
-TIMES                : 
-TOLERANCIA           : 22
-VOLATILIDADE_MAXIMA  : 17
-YEARS                : 28
+COMMA                : 46
+CONCENTRACAO         : 39
+DIVIDE               : 34
+EQ                   : 51
+FREQUENCIA           : 22
+GE                   : 56
+GEOGRAFICO           : 41
+GERAR_RELATORIO      : 44
+GT                   : 54
+HORIZONTE_TEMPORAL   : 16
+ID                   : 11 28
+IMPRIMIR             : 45
+LBRACE               : 2 36 48 49 49
+LE                   : 55
+LPAREN               : 35 45 48 49
+LT                   : 53
+METODO               : 24
+MINUS                : 32
+NE                   : 52
+NOME                 : 13
+NUMBER               : 25 30
+OBJETIVO             : 15
+PERCENTAGE           : 26
+PERFIL               : 14
+PLUS                 : 31
+RBRACE               : 2 36 48 49 49
+REBALANCEAMENTO      : 42
+RESTRICOES           : 38
+RPAREN               : 35 45 48 49
+SE                   : 48 49
+SEMICOLON            : 10 43 44 45
+SENAO                : 49
+SETORIAL             : 40
+SETOR_MAXIMO         : 21
+STRING               : 27
+TAXA_ADMINISTRATIVA_MAXIMA : 19
+TIMES                : 33
+TOLERANCIA           : 23
+VOLATILIDADE_MAXIMA  : 18
+YEARS                : 30
 error                : 
 
 Nonterminals, with rules where they appear
@@ -114,15 +117,17 @@ carteira             : 1
 command              : 8
 conditional          : 9
 empty                : 4
-expression           : 39
-key                  : 10 40
+expression           : 48 49
+field_name           : 12 29
+key                  : 10 50
 program              : 0
-relational_operator  : 40
+relational_operator  : 50
 section              : 7
-section_name         : 29
+section_name         : 36
 statement            : 3
-statements           : 2 3 29 39
-value                : 10 38 40
+statements           : 2 3 36 48 49 49
+value                : 10 31 31 32 32 33 33 34 34 35 46 47 50
+value_list           : 45 46
 
 Parsing method: LALR
 
@@ -170,6 +175,12 @@ state 4
     IMPRIMIR        reduce using rule 5 (empty -> .)
     SE              reduce using rule 5 (empty -> .)
     ID              reduce using rule 5 (empty -> .)
+    ALOCACAO        reduce using rule 5 (empty -> .)
+    RESTRICOES      reduce using rule 5 (empty -> .)
+    CONCENTRACAO    reduce using rule 5 (empty -> .)
+    SETORIAL        reduce using rule 5 (empty -> .)
+    GEOGRAFICO      reduce using rule 5 (empty -> .)
+    REBALANCEAMENTO reduce using rule 5 (empty -> .)
     NOME            reduce using rule 5 (empty -> .)
     PERFIL          reduce using rule 5 (empty -> .)
     OBJETIVO        reduce using rule 5 (empty -> .)
@@ -182,12 +193,6 @@ state 4
     FREQUENCIA      reduce using rule 5 (empty -> .)
     TOLERANCIA      reduce using rule 5 (empty -> .)
     METODO          reduce using rule 5 (empty -> .)
-    ALOCACAO        reduce using rule 5 (empty -> .)
-    RESTRICOES      reduce using rule 5 (empty -> .)
-    CONCENTRACAO    reduce using rule 5 (empty -> .)
-    SETORIAL        reduce using rule 5 (empty -> .)
-    GEOGRAFICO      reduce using rule 5 (empty -> .)
-    REBALANCEAMENTO reduce using rule 5 (empty -> .)
 
     statements                     shift and go to state 5
     empty                          shift and go to state 6
@@ -201,30 +206,32 @@ state 5
     (8) statement -> . command
     (9) statement -> . conditional
     (10) assignment -> . key ASSIGN value SEMICOLON
-    (29) section -> . section_name LBRACE statements RBRACE
-    (36) command -> . ANALISAR SEMICOLON
-    (37) command -> . GERAR_RELATORIO SEMICOLON
-    (38) command -> . IMPRIMIR LPAREN value RPAREN SEMICOLON
-    (39) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE
+    (36) section -> . section_name LBRACE statements RBRACE
+    (43) command -> . ANALISAR SEMICOLON
+    (44) command -> . GERAR_RELATORIO SEMICOLON
+    (45) command -> . IMPRIMIR LPAREN value_list RPAREN SEMICOLON
+    (48) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE
+    (49) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE
     (11) key -> . ID
-    (12) key -> . NOME
-    (13) key -> . PERFIL
-    (14) key -> . OBJETIVO
-    (15) key -> . HORIZONTE_TEMPORAL
-    (16) key -> . CAPITAL_TOTAL
-    (17) key -> . VOLATILIDADE_MAXIMA
-    (18) key -> . TAXA_ADMINISTRATIVA_MAXIMA
-    (19) key -> . ATIVO_MAXIMO
-    (20) key -> . SETOR_MAXIMO
-    (21) key -> . FREQUENCIA
-    (22) key -> . TOLERANCIA
-    (23) key -> . METODO
-    (30) section_name -> . ALOCACAO
-    (31) section_name -> . RESTRICOES
-    (32) section_name -> . CONCENTRACAO
-    (33) section_name -> . SETORIAL
-    (34) section_name -> . GEOGRAFICO
-    (35) section_name -> . REBALANCEAMENTO
+    (12) key -> . field_name
+    (37) section_name -> . ALOCACAO
+    (38) section_name -> . RESTRICOES
+    (39) section_name -> . CONCENTRACAO
+    (40) section_name -> . SETORIAL
+    (41) section_name -> . GEOGRAFICO
+    (42) section_name -> . REBALANCEAMENTO
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
     RBRACE          shift and go to state 7
     ANALISAR        shift and go to state 15
@@ -232,24 +239,24 @@ state 5
     IMPRIMIR        shift and go to state 17
     SE              shift and go to state 18
     ID              shift and go to state 19
-    NOME            shift and go to state 20
-    PERFIL          shift and go to state 21
-    OBJETIVO        shift and go to state 22
-    HORIZONTE_TEMPORAL shift and go to state 23
-    CAPITAL_TOTAL   shift and go to state 24
-    VOLATILIDADE_MAXIMA shift and go to state 25
-    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 26
-    ATIVO_MAXIMO    shift and go to state 27
-    SETOR_MAXIMO    shift and go to state 28
-    FREQUENCIA      shift and go to state 29
-    TOLERANCIA      shift and go to state 30
-    METODO          shift and go to state 31
-    ALOCACAO        shift and go to state 32
-    RESTRICOES      shift and go to state 33
-    CONCENTRACAO    shift and go to state 34
-    SETORIAL        shift and go to state 35
-    GEOGRAFICO      shift and go to state 36
-    REBALANCEAMENTO shift and go to state 37
+    ALOCACAO        shift and go to state 21
+    RESTRICOES      shift and go to state 22
+    CONCENTRACAO    shift and go to state 23
+    SETORIAL        shift and go to state 24
+    GEOGRAFICO      shift and go to state 25
+    REBALANCEAMENTO shift and go to state 26
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
     statement                      shift and go to state 8
     assignment                     shift and go to state 9
@@ -258,6 +265,7 @@ state 5
     conditional                    shift and go to state 12
     key                            shift and go to state 13
     section_name                   shift and go to state 14
+    field_name                     shift and go to state 20
 
 state 6
 
@@ -269,6 +277,12 @@ state 6
     IMPRIMIR        reduce using rule 4 (statements -> empty .)
     SE              reduce using rule 4 (statements -> empty .)
     ID              reduce using rule 4 (statements -> empty .)
+    ALOCACAO        reduce using rule 4 (statements -> empty .)
+    RESTRICOES      reduce using rule 4 (statements -> empty .)
+    CONCENTRACAO    reduce using rule 4 (statements -> empty .)
+    SETORIAL        reduce using rule 4 (statements -> empty .)
+    GEOGRAFICO      reduce using rule 4 (statements -> empty .)
+    REBALANCEAMENTO reduce using rule 4 (statements -> empty .)
     NOME            reduce using rule 4 (statements -> empty .)
     PERFIL          reduce using rule 4 (statements -> empty .)
     OBJETIVO        reduce using rule 4 (statements -> empty .)
@@ -281,12 +295,6 @@ state 6
     FREQUENCIA      reduce using rule 4 (statements -> empty .)
     TOLERANCIA      reduce using rule 4 (statements -> empty .)
     METODO          reduce using rule 4 (statements -> empty .)
-    ALOCACAO        reduce using rule 4 (statements -> empty .)
-    RESTRICOES      reduce using rule 4 (statements -> empty .)
-    CONCENTRACAO    reduce using rule 4 (statements -> empty .)
-    SETORIAL        reduce using rule 4 (statements -> empty .)
-    GEOGRAFICO      reduce using rule 4 (statements -> empty .)
-    REBALANCEAMENTO reduce using rule 4 (statements -> empty .)
 
 
 state 7
@@ -306,6 +314,12 @@ state 8
     IMPRIMIR        reduce using rule 3 (statements -> statements statement .)
     SE              reduce using rule 3 (statements -> statements statement .)
     ID              reduce using rule 3 (statements -> statements statement .)
+    ALOCACAO        reduce using rule 3 (statements -> statements statement .)
+    RESTRICOES      reduce using rule 3 (statements -> statements statement .)
+    CONCENTRACAO    reduce using rule 3 (statements -> statements statement .)
+    SETORIAL        reduce using rule 3 (statements -> statements statement .)
+    GEOGRAFICO      reduce using rule 3 (statements -> statements statement .)
+    REBALANCEAMENTO reduce using rule 3 (statements -> statements statement .)
     NOME            reduce using rule 3 (statements -> statements statement .)
     PERFIL          reduce using rule 3 (statements -> statements statement .)
     OBJETIVO        reduce using rule 3 (statements -> statements statement .)
@@ -318,12 +332,6 @@ state 8
     FREQUENCIA      reduce using rule 3 (statements -> statements statement .)
     TOLERANCIA      reduce using rule 3 (statements -> statements statement .)
     METODO          reduce using rule 3 (statements -> statements statement .)
-    ALOCACAO        reduce using rule 3 (statements -> statements statement .)
-    RESTRICOES      reduce using rule 3 (statements -> statements statement .)
-    CONCENTRACAO    reduce using rule 3 (statements -> statements statement .)
-    SETORIAL        reduce using rule 3 (statements -> statements statement .)
-    GEOGRAFICO      reduce using rule 3 (statements -> statements statement .)
-    REBALANCEAMENTO reduce using rule 3 (statements -> statements statement .)
 
 
 state 9
@@ -336,6 +344,12 @@ state 9
     IMPRIMIR        reduce using rule 6 (statement -> assignment .)
     SE              reduce using rule 6 (statement -> assignment .)
     ID              reduce using rule 6 (statement -> assignment .)
+    ALOCACAO        reduce using rule 6 (statement -> assignment .)
+    RESTRICOES      reduce using rule 6 (statement -> assignment .)
+    CONCENTRACAO    reduce using rule 6 (statement -> assignment .)
+    SETORIAL        reduce using rule 6 (statement -> assignment .)
+    GEOGRAFICO      reduce using rule 6 (statement -> assignment .)
+    REBALANCEAMENTO reduce using rule 6 (statement -> assignment .)
     NOME            reduce using rule 6 (statement -> assignment .)
     PERFIL          reduce using rule 6 (statement -> assignment .)
     OBJETIVO        reduce using rule 6 (statement -> assignment .)
@@ -348,12 +362,6 @@ state 9
     FREQUENCIA      reduce using rule 6 (statement -> assignment .)
     TOLERANCIA      reduce using rule 6 (statement -> assignment .)
     METODO          reduce using rule 6 (statement -> assignment .)
-    ALOCACAO        reduce using rule 6 (statement -> assignment .)
-    RESTRICOES      reduce using rule 6 (statement -> assignment .)
-    CONCENTRACAO    reduce using rule 6 (statement -> assignment .)
-    SETORIAL        reduce using rule 6 (statement -> assignment .)
-    GEOGRAFICO      reduce using rule 6 (statement -> assignment .)
-    REBALANCEAMENTO reduce using rule 6 (statement -> assignment .)
 
 
 state 10
@@ -366,6 +374,12 @@ state 10
     IMPRIMIR        reduce using rule 7 (statement -> section .)
     SE              reduce using rule 7 (statement -> section .)
     ID              reduce using rule 7 (statement -> section .)
+    ALOCACAO        reduce using rule 7 (statement -> section .)
+    RESTRICOES      reduce using rule 7 (statement -> section .)
+    CONCENTRACAO    reduce using rule 7 (statement -> section .)
+    SETORIAL        reduce using rule 7 (statement -> section .)
+    GEOGRAFICO      reduce using rule 7 (statement -> section .)
+    REBALANCEAMENTO reduce using rule 7 (statement -> section .)
     NOME            reduce using rule 7 (statement -> section .)
     PERFIL          reduce using rule 7 (statement -> section .)
     OBJETIVO        reduce using rule 7 (statement -> section .)
@@ -378,12 +392,6 @@ state 10
     FREQUENCIA      reduce using rule 7 (statement -> section .)
     TOLERANCIA      reduce using rule 7 (statement -> section .)
     METODO          reduce using rule 7 (statement -> section .)
-    ALOCACAO        reduce using rule 7 (statement -> section .)
-    RESTRICOES      reduce using rule 7 (statement -> section .)
-    CONCENTRACAO    reduce using rule 7 (statement -> section .)
-    SETORIAL        reduce using rule 7 (statement -> section .)
-    GEOGRAFICO      reduce using rule 7 (statement -> section .)
-    REBALANCEAMENTO reduce using rule 7 (statement -> section .)
 
 
 state 11
@@ -396,6 +404,12 @@ state 11
     IMPRIMIR        reduce using rule 8 (statement -> command .)
     SE              reduce using rule 8 (statement -> command .)
     ID              reduce using rule 8 (statement -> command .)
+    ALOCACAO        reduce using rule 8 (statement -> command .)
+    RESTRICOES      reduce using rule 8 (statement -> command .)
+    CONCENTRACAO    reduce using rule 8 (statement -> command .)
+    SETORIAL        reduce using rule 8 (statement -> command .)
+    GEOGRAFICO      reduce using rule 8 (statement -> command .)
+    REBALANCEAMENTO reduce using rule 8 (statement -> command .)
     NOME            reduce using rule 8 (statement -> command .)
     PERFIL          reduce using rule 8 (statement -> command .)
     OBJETIVO        reduce using rule 8 (statement -> command .)
@@ -408,12 +422,6 @@ state 11
     FREQUENCIA      reduce using rule 8 (statement -> command .)
     TOLERANCIA      reduce using rule 8 (statement -> command .)
     METODO          reduce using rule 8 (statement -> command .)
-    ALOCACAO        reduce using rule 8 (statement -> command .)
-    RESTRICOES      reduce using rule 8 (statement -> command .)
-    CONCENTRACAO    reduce using rule 8 (statement -> command .)
-    SETORIAL        reduce using rule 8 (statement -> command .)
-    GEOGRAFICO      reduce using rule 8 (statement -> command .)
-    REBALANCEAMENTO reduce using rule 8 (statement -> command .)
 
 
 state 12
@@ -426,6 +434,12 @@ state 12
     IMPRIMIR        reduce using rule 9 (statement -> conditional .)
     SE              reduce using rule 9 (statement -> conditional .)
     ID              reduce using rule 9 (statement -> conditional .)
+    ALOCACAO        reduce using rule 9 (statement -> conditional .)
+    RESTRICOES      reduce using rule 9 (statement -> conditional .)
+    CONCENTRACAO    reduce using rule 9 (statement -> conditional .)
+    SETORIAL        reduce using rule 9 (statement -> conditional .)
+    GEOGRAFICO      reduce using rule 9 (statement -> conditional .)
+    REBALANCEAMENTO reduce using rule 9 (statement -> conditional .)
     NOME            reduce using rule 9 (statement -> conditional .)
     PERFIL          reduce using rule 9 (statement -> conditional .)
     OBJETIVO        reduce using rule 9 (statement -> conditional .)
@@ -438,54 +452,49 @@ state 12
     FREQUENCIA      reduce using rule 9 (statement -> conditional .)
     TOLERANCIA      reduce using rule 9 (statement -> conditional .)
     METODO          reduce using rule 9 (statement -> conditional .)
-    ALOCACAO        reduce using rule 9 (statement -> conditional .)
-    RESTRICOES      reduce using rule 9 (statement -> conditional .)
-    CONCENTRACAO    reduce using rule 9 (statement -> conditional .)
-    SETORIAL        reduce using rule 9 (statement -> conditional .)
-    GEOGRAFICO      reduce using rule 9 (statement -> conditional .)
-    REBALANCEAMENTO reduce using rule 9 (statement -> conditional .)
 
 
 state 13
 
     (10) assignment -> key . ASSIGN value SEMICOLON
 
-    ASSIGN          shift and go to state 38
+    ASSIGN          shift and go to state 39
 
 
 state 14
 
-    (29) section -> section_name . LBRACE statements RBRACE
+    (36) section -> section_name . LBRACE statements RBRACE
 
-    LBRACE          shift and go to state 39
+    LBRACE          shift and go to state 40
 
 
 state 15
 
-    (36) command -> ANALISAR . SEMICOLON
-
-    SEMICOLON       shift and go to state 40
-
-
-state 16
-
-    (37) command -> GERAR_RELATORIO . SEMICOLON
+    (43) command -> ANALISAR . SEMICOLON
 
     SEMICOLON       shift and go to state 41
 
 
+state 16
+
+    (44) command -> GERAR_RELATORIO . SEMICOLON
+
+    SEMICOLON       shift and go to state 42
+
+
 state 17
 
-    (38) command -> IMPRIMIR . LPAREN value RPAREN SEMICOLON
+    (45) command -> IMPRIMIR . LPAREN value_list RPAREN SEMICOLON
 
-    LPAREN          shift and go to state 42
+    LPAREN          shift and go to state 43
 
 
 state 18
 
-    (39) conditional -> SE . LPAREN expression RPAREN LBRACE statements RBRACE
+    (48) conditional -> SE . LPAREN expression RPAREN LBRACE statements RBRACE
+    (49) conditional -> SE . LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE
 
-    LPAREN          shift and go to state 43
+    LPAREN          shift and go to state 44
 
 
 state 19
@@ -503,221 +512,350 @@ state 19
 
 state 20
 
-    (12) key -> NOME .
+    (12) key -> field_name .
 
-    ASSIGN          reduce using rule 12 (key -> NOME .)
-    EQ              reduce using rule 12 (key -> NOME .)
-    NE              reduce using rule 12 (key -> NOME .)
-    LT              reduce using rule 12 (key -> NOME .)
-    GT              reduce using rule 12 (key -> NOME .)
-    LE              reduce using rule 12 (key -> NOME .)
-    GE              reduce using rule 12 (key -> NOME .)
+    ASSIGN          reduce using rule 12 (key -> field_name .)
+    EQ              reduce using rule 12 (key -> field_name .)
+    NE              reduce using rule 12 (key -> field_name .)
+    LT              reduce using rule 12 (key -> field_name .)
+    GT              reduce using rule 12 (key -> field_name .)
+    LE              reduce using rule 12 (key -> field_name .)
+    GE              reduce using rule 12 (key -> field_name .)
 
 
 state 21
 
-    (13) key -> PERFIL .
+    (37) section_name -> ALOCACAO .
 
-    ASSIGN          reduce using rule 13 (key -> PERFIL .)
-    EQ              reduce using rule 13 (key -> PERFIL .)
-    NE              reduce using rule 13 (key -> PERFIL .)
-    LT              reduce using rule 13 (key -> PERFIL .)
-    GT              reduce using rule 13 (key -> PERFIL .)
-    LE              reduce using rule 13 (key -> PERFIL .)
-    GE              reduce using rule 13 (key -> PERFIL .)
+    LBRACE          reduce using rule 37 (section_name -> ALOCACAO .)
 
 
 state 22
 
-    (14) key -> OBJETIVO .
+    (38) section_name -> RESTRICOES .
 
-    ASSIGN          reduce using rule 14 (key -> OBJETIVO .)
-    EQ              reduce using rule 14 (key -> OBJETIVO .)
-    NE              reduce using rule 14 (key -> OBJETIVO .)
-    LT              reduce using rule 14 (key -> OBJETIVO .)
-    GT              reduce using rule 14 (key -> OBJETIVO .)
-    LE              reduce using rule 14 (key -> OBJETIVO .)
-    GE              reduce using rule 14 (key -> OBJETIVO .)
+    LBRACE          reduce using rule 38 (section_name -> RESTRICOES .)
 
 
 state 23
 
-    (15) key -> HORIZONTE_TEMPORAL .
+    (39) section_name -> CONCENTRACAO .
 
-    ASSIGN          reduce using rule 15 (key -> HORIZONTE_TEMPORAL .)
-    EQ              reduce using rule 15 (key -> HORIZONTE_TEMPORAL .)
-    NE              reduce using rule 15 (key -> HORIZONTE_TEMPORAL .)
-    LT              reduce using rule 15 (key -> HORIZONTE_TEMPORAL .)
-    GT              reduce using rule 15 (key -> HORIZONTE_TEMPORAL .)
-    LE              reduce using rule 15 (key -> HORIZONTE_TEMPORAL .)
-    GE              reduce using rule 15 (key -> HORIZONTE_TEMPORAL .)
+    LBRACE          reduce using rule 39 (section_name -> CONCENTRACAO .)
 
 
 state 24
 
-    (16) key -> CAPITAL_TOTAL .
+    (40) section_name -> SETORIAL .
 
-    ASSIGN          reduce using rule 16 (key -> CAPITAL_TOTAL .)
-    EQ              reduce using rule 16 (key -> CAPITAL_TOTAL .)
-    NE              reduce using rule 16 (key -> CAPITAL_TOTAL .)
-    LT              reduce using rule 16 (key -> CAPITAL_TOTAL .)
-    GT              reduce using rule 16 (key -> CAPITAL_TOTAL .)
-    LE              reduce using rule 16 (key -> CAPITAL_TOTAL .)
-    GE              reduce using rule 16 (key -> CAPITAL_TOTAL .)
+    LBRACE          reduce using rule 40 (section_name -> SETORIAL .)
 
 
 state 25
 
-    (17) key -> VOLATILIDADE_MAXIMA .
+    (41) section_name -> GEOGRAFICO .
 
-    ASSIGN          reduce using rule 17 (key -> VOLATILIDADE_MAXIMA .)
-    EQ              reduce using rule 17 (key -> VOLATILIDADE_MAXIMA .)
-    NE              reduce using rule 17 (key -> VOLATILIDADE_MAXIMA .)
-    LT              reduce using rule 17 (key -> VOLATILIDADE_MAXIMA .)
-    GT              reduce using rule 17 (key -> VOLATILIDADE_MAXIMA .)
-    LE              reduce using rule 17 (key -> VOLATILIDADE_MAXIMA .)
-    GE              reduce using rule 17 (key -> VOLATILIDADE_MAXIMA .)
+    LBRACE          reduce using rule 41 (section_name -> GEOGRAFICO .)
 
 
 state 26
 
-    (18) key -> TAXA_ADMINISTRATIVA_MAXIMA .
+    (42) section_name -> REBALANCEAMENTO .
 
-    ASSIGN          reduce using rule 18 (key -> TAXA_ADMINISTRATIVA_MAXIMA .)
-    EQ              reduce using rule 18 (key -> TAXA_ADMINISTRATIVA_MAXIMA .)
-    NE              reduce using rule 18 (key -> TAXA_ADMINISTRATIVA_MAXIMA .)
-    LT              reduce using rule 18 (key -> TAXA_ADMINISTRATIVA_MAXIMA .)
-    GT              reduce using rule 18 (key -> TAXA_ADMINISTRATIVA_MAXIMA .)
-    LE              reduce using rule 18 (key -> TAXA_ADMINISTRATIVA_MAXIMA .)
-    GE              reduce using rule 18 (key -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    LBRACE          reduce using rule 42 (section_name -> REBALANCEAMENTO .)
 
 
 state 27
 
-    (19) key -> ATIVO_MAXIMO .
+    (13) field_name -> NOME .
 
-    ASSIGN          reduce using rule 19 (key -> ATIVO_MAXIMO .)
-    EQ              reduce using rule 19 (key -> ATIVO_MAXIMO .)
-    NE              reduce using rule 19 (key -> ATIVO_MAXIMO .)
-    LT              reduce using rule 19 (key -> ATIVO_MAXIMO .)
-    GT              reduce using rule 19 (key -> ATIVO_MAXIMO .)
-    LE              reduce using rule 19 (key -> ATIVO_MAXIMO .)
-    GE              reduce using rule 19 (key -> ATIVO_MAXIMO .)
+    ASSIGN          reduce using rule 13 (field_name -> NOME .)
+    SEMICOLON       reduce using rule 13 (field_name -> NOME .)
+    PLUS            reduce using rule 13 (field_name -> NOME .)
+    MINUS           reduce using rule 13 (field_name -> NOME .)
+    TIMES           reduce using rule 13 (field_name -> NOME .)
+    DIVIDE          reduce using rule 13 (field_name -> NOME .)
+    RPAREN          reduce using rule 13 (field_name -> NOME .)
+    COMMA           reduce using rule 13 (field_name -> NOME .)
+    EQ              reduce using rule 13 (field_name -> NOME .)
+    NE              reduce using rule 13 (field_name -> NOME .)
+    LT              reduce using rule 13 (field_name -> NOME .)
+    GT              reduce using rule 13 (field_name -> NOME .)
+    LE              reduce using rule 13 (field_name -> NOME .)
+    GE              reduce using rule 13 (field_name -> NOME .)
 
 
 state 28
 
-    (20) key -> SETOR_MAXIMO .
+    (14) field_name -> PERFIL .
 
-    ASSIGN          reduce using rule 20 (key -> SETOR_MAXIMO .)
-    EQ              reduce using rule 20 (key -> SETOR_MAXIMO .)
-    NE              reduce using rule 20 (key -> SETOR_MAXIMO .)
-    LT              reduce using rule 20 (key -> SETOR_MAXIMO .)
-    GT              reduce using rule 20 (key -> SETOR_MAXIMO .)
-    LE              reduce using rule 20 (key -> SETOR_MAXIMO .)
-    GE              reduce using rule 20 (key -> SETOR_MAXIMO .)
+    ASSIGN          reduce using rule 14 (field_name -> PERFIL .)
+    SEMICOLON       reduce using rule 14 (field_name -> PERFIL .)
+    PLUS            reduce using rule 14 (field_name -> PERFIL .)
+    MINUS           reduce using rule 14 (field_name -> PERFIL .)
+    TIMES           reduce using rule 14 (field_name -> PERFIL .)
+    DIVIDE          reduce using rule 14 (field_name -> PERFIL .)
+    RPAREN          reduce using rule 14 (field_name -> PERFIL .)
+    COMMA           reduce using rule 14 (field_name -> PERFIL .)
+    EQ              reduce using rule 14 (field_name -> PERFIL .)
+    NE              reduce using rule 14 (field_name -> PERFIL .)
+    LT              reduce using rule 14 (field_name -> PERFIL .)
+    GT              reduce using rule 14 (field_name -> PERFIL .)
+    LE              reduce using rule 14 (field_name -> PERFIL .)
+    GE              reduce using rule 14 (field_name -> PERFIL .)
 
 
 state 29
 
-    (21) key -> FREQUENCIA .
+    (15) field_name -> OBJETIVO .
 
-    ASSIGN          reduce using rule 21 (key -> FREQUENCIA .)
-    EQ              reduce using rule 21 (key -> FREQUENCIA .)
-    NE              reduce using rule 21 (key -> FREQUENCIA .)
-    LT              reduce using rule 21 (key -> FREQUENCIA .)
-    GT              reduce using rule 21 (key -> FREQUENCIA .)
-    LE              reduce using rule 21 (key -> FREQUENCIA .)
-    GE              reduce using rule 21 (key -> FREQUENCIA .)
+    ASSIGN          reduce using rule 15 (field_name -> OBJETIVO .)
+    SEMICOLON       reduce using rule 15 (field_name -> OBJETIVO .)
+    PLUS            reduce using rule 15 (field_name -> OBJETIVO .)
+    MINUS           reduce using rule 15 (field_name -> OBJETIVO .)
+    TIMES           reduce using rule 15 (field_name -> OBJETIVO .)
+    DIVIDE          reduce using rule 15 (field_name -> OBJETIVO .)
+    RPAREN          reduce using rule 15 (field_name -> OBJETIVO .)
+    COMMA           reduce using rule 15 (field_name -> OBJETIVO .)
+    EQ              reduce using rule 15 (field_name -> OBJETIVO .)
+    NE              reduce using rule 15 (field_name -> OBJETIVO .)
+    LT              reduce using rule 15 (field_name -> OBJETIVO .)
+    GT              reduce using rule 15 (field_name -> OBJETIVO .)
+    LE              reduce using rule 15 (field_name -> OBJETIVO .)
+    GE              reduce using rule 15 (field_name -> OBJETIVO .)
 
 
 state 30
 
-    (22) key -> TOLERANCIA .
+    (16) field_name -> HORIZONTE_TEMPORAL .
 
-    ASSIGN          reduce using rule 22 (key -> TOLERANCIA .)
-    EQ              reduce using rule 22 (key -> TOLERANCIA .)
-    NE              reduce using rule 22 (key -> TOLERANCIA .)
-    LT              reduce using rule 22 (key -> TOLERANCIA .)
-    GT              reduce using rule 22 (key -> TOLERANCIA .)
-    LE              reduce using rule 22 (key -> TOLERANCIA .)
-    GE              reduce using rule 22 (key -> TOLERANCIA .)
+    ASSIGN          reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    SEMICOLON       reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    PLUS            reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    MINUS           reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    TIMES           reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    DIVIDE          reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    RPAREN          reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    COMMA           reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    EQ              reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    NE              reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    LT              reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    GT              reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    LE              reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
+    GE              reduce using rule 16 (field_name -> HORIZONTE_TEMPORAL .)
 
 
 state 31
 
-    (23) key -> METODO .
+    (17) field_name -> CAPITAL_TOTAL .
 
-    ASSIGN          reduce using rule 23 (key -> METODO .)
-    EQ              reduce using rule 23 (key -> METODO .)
-    NE              reduce using rule 23 (key -> METODO .)
-    LT              reduce using rule 23 (key -> METODO .)
-    GT              reduce using rule 23 (key -> METODO .)
-    LE              reduce using rule 23 (key -> METODO .)
-    GE              reduce using rule 23 (key -> METODO .)
+    ASSIGN          reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    SEMICOLON       reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    PLUS            reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    MINUS           reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    TIMES           reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    DIVIDE          reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    RPAREN          reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    COMMA           reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    EQ              reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    NE              reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    LT              reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    GT              reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    LE              reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
+    GE              reduce using rule 17 (field_name -> CAPITAL_TOTAL .)
 
 
 state 32
 
-    (30) section_name -> ALOCACAO .
+    (18) field_name -> VOLATILIDADE_MAXIMA .
 
-    LBRACE          reduce using rule 30 (section_name -> ALOCACAO .)
+    ASSIGN          reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    SEMICOLON       reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    PLUS            reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    MINUS           reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    TIMES           reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    DIVIDE          reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    RPAREN          reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    COMMA           reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    EQ              reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    NE              reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    LT              reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    GT              reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    LE              reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
+    GE              reduce using rule 18 (field_name -> VOLATILIDADE_MAXIMA .)
 
 
 state 33
 
-    (31) section_name -> RESTRICOES .
+    (19) field_name -> TAXA_ADMINISTRATIVA_MAXIMA .
 
-    LBRACE          reduce using rule 31 (section_name -> RESTRICOES .)
+    ASSIGN          reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    SEMICOLON       reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    PLUS            reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    MINUS           reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    TIMES           reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    DIVIDE          reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    RPAREN          reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    COMMA           reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    EQ              reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    NE              reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    LT              reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    GT              reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    LE              reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
+    GE              reduce using rule 19 (field_name -> TAXA_ADMINISTRATIVA_MAXIMA .)
 
 
 state 34
 
-    (32) section_name -> CONCENTRACAO .
+    (20) field_name -> ATIVO_MAXIMO .
 
-    LBRACE          reduce using rule 32 (section_name -> CONCENTRACAO .)
+    ASSIGN          reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    SEMICOLON       reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    PLUS            reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    MINUS           reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    TIMES           reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    DIVIDE          reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    RPAREN          reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    COMMA           reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    EQ              reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    NE              reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    LT              reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    GT              reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    LE              reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
+    GE              reduce using rule 20 (field_name -> ATIVO_MAXIMO .)
 
 
 state 35
 
-    (33) section_name -> SETORIAL .
+    (21) field_name -> SETOR_MAXIMO .
 
-    LBRACE          reduce using rule 33 (section_name -> SETORIAL .)
+    ASSIGN          reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    SEMICOLON       reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    PLUS            reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    MINUS           reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    TIMES           reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    DIVIDE          reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    RPAREN          reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    COMMA           reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    EQ              reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    NE              reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    LT              reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    GT              reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    LE              reduce using rule 21 (field_name -> SETOR_MAXIMO .)
+    GE              reduce using rule 21 (field_name -> SETOR_MAXIMO .)
 
 
 state 36
 
-    (34) section_name -> GEOGRAFICO .
+    (22) field_name -> FREQUENCIA .
 
-    LBRACE          reduce using rule 34 (section_name -> GEOGRAFICO .)
+    ASSIGN          reduce using rule 22 (field_name -> FREQUENCIA .)
+    SEMICOLON       reduce using rule 22 (field_name -> FREQUENCIA .)
+    PLUS            reduce using rule 22 (field_name -> FREQUENCIA .)
+    MINUS           reduce using rule 22 (field_name -> FREQUENCIA .)
+    TIMES           reduce using rule 22 (field_name -> FREQUENCIA .)
+    DIVIDE          reduce using rule 22 (field_name -> FREQUENCIA .)
+    RPAREN          reduce using rule 22 (field_name -> FREQUENCIA .)
+    COMMA           reduce using rule 22 (field_name -> FREQUENCIA .)
+    EQ              reduce using rule 22 (field_name -> FREQUENCIA .)
+    NE              reduce using rule 22 (field_name -> FREQUENCIA .)
+    LT              reduce using rule 22 (field_name -> FREQUENCIA .)
+    GT              reduce using rule 22 (field_name -> FREQUENCIA .)
+    LE              reduce using rule 22 (field_name -> FREQUENCIA .)
+    GE              reduce using rule 22 (field_name -> FREQUENCIA .)
 
 
 state 37
 
-    (35) section_name -> REBALANCEAMENTO .
+    (23) field_name -> TOLERANCIA .
 
-    LBRACE          reduce using rule 35 (section_name -> REBALANCEAMENTO .)
+    ASSIGN          reduce using rule 23 (field_name -> TOLERANCIA .)
+    SEMICOLON       reduce using rule 23 (field_name -> TOLERANCIA .)
+    PLUS            reduce using rule 23 (field_name -> TOLERANCIA .)
+    MINUS           reduce using rule 23 (field_name -> TOLERANCIA .)
+    TIMES           reduce using rule 23 (field_name -> TOLERANCIA .)
+    DIVIDE          reduce using rule 23 (field_name -> TOLERANCIA .)
+    RPAREN          reduce using rule 23 (field_name -> TOLERANCIA .)
+    COMMA           reduce using rule 23 (field_name -> TOLERANCIA .)
+    EQ              reduce using rule 23 (field_name -> TOLERANCIA .)
+    NE              reduce using rule 23 (field_name -> TOLERANCIA .)
+    LT              reduce using rule 23 (field_name -> TOLERANCIA .)
+    GT              reduce using rule 23 (field_name -> TOLERANCIA .)
+    LE              reduce using rule 23 (field_name -> TOLERANCIA .)
+    GE              reduce using rule 23 (field_name -> TOLERANCIA .)
 
 
 state 38
 
-    (10) assignment -> key ASSIGN . value SEMICOLON
-    (24) value -> . NUMBER
-    (25) value -> . PERCENTAGE
-    (26) value -> . STRING
-    (27) value -> . ID
-    (28) value -> . NUMBER YEARS
+    (24) field_name -> METODO .
 
-    NUMBER          shift and go to state 45
-    PERCENTAGE      shift and go to state 46
-    STRING          shift and go to state 47
-    ID              shift and go to state 48
+    ASSIGN          reduce using rule 24 (field_name -> METODO .)
+    SEMICOLON       reduce using rule 24 (field_name -> METODO .)
+    PLUS            reduce using rule 24 (field_name -> METODO .)
+    MINUS           reduce using rule 24 (field_name -> METODO .)
+    TIMES           reduce using rule 24 (field_name -> METODO .)
+    DIVIDE          reduce using rule 24 (field_name -> METODO .)
+    RPAREN          reduce using rule 24 (field_name -> METODO .)
+    COMMA           reduce using rule 24 (field_name -> METODO .)
+    EQ              reduce using rule 24 (field_name -> METODO .)
+    NE              reduce using rule 24 (field_name -> METODO .)
+    LT              reduce using rule 24 (field_name -> METODO .)
+    GT              reduce using rule 24 (field_name -> METODO .)
+    LE              reduce using rule 24 (field_name -> METODO .)
+    GE              reduce using rule 24 (field_name -> METODO .)
 
-    value                          shift and go to state 44
 
 state 39
 
-    (29) section -> section_name LBRACE . statements RBRACE
+    (10) assignment -> key ASSIGN . value SEMICOLON
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
+
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
+
+    value                          shift and go to state 45
+    field_name                     shift and go to state 50
+
+state 40
+
+    (36) section -> section_name LBRACE . statements RBRACE
     (3) statements -> . statements statement
     (4) statements -> . empty
     (5) empty -> .
@@ -728,6 +866,12 @@ state 39
     IMPRIMIR        reduce using rule 5 (empty -> .)
     SE              reduce using rule 5 (empty -> .)
     ID              reduce using rule 5 (empty -> .)
+    ALOCACAO        reduce using rule 5 (empty -> .)
+    RESTRICOES      reduce using rule 5 (empty -> .)
+    CONCENTRACAO    reduce using rule 5 (empty -> .)
+    SETORIAL        reduce using rule 5 (empty -> .)
+    GEOGRAFICO      reduce using rule 5 (empty -> .)
+    REBALANCEAMENTO reduce using rule 5 (empty -> .)
     NOME            reduce using rule 5 (empty -> .)
     PERFIL          reduce using rule 5 (empty -> .)
     OBJETIVO        reduce using rule 5 (empty -> .)
@@ -740,226 +884,349 @@ state 39
     FREQUENCIA      reduce using rule 5 (empty -> .)
     TOLERANCIA      reduce using rule 5 (empty -> .)
     METODO          reduce using rule 5 (empty -> .)
-    ALOCACAO        reduce using rule 5 (empty -> .)
-    RESTRICOES      reduce using rule 5 (empty -> .)
-    CONCENTRACAO    reduce using rule 5 (empty -> .)
-    SETORIAL        reduce using rule 5 (empty -> .)
-    GEOGRAFICO      reduce using rule 5 (empty -> .)
-    REBALANCEAMENTO reduce using rule 5 (empty -> .)
 
-    statements                     shift and go to state 49
+    statements                     shift and go to state 52
     empty                          shift and go to state 6
-
-state 40
-
-    (36) command -> ANALISAR SEMICOLON .
-
-    RBRACE          reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    ANALISAR        reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    GERAR_RELATORIO reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    IMPRIMIR        reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    SE              reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    ID              reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    NOME            reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    PERFIL          reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    OBJETIVO        reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    HORIZONTE_TEMPORAL reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    CAPITAL_TOTAL   reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    VOLATILIDADE_MAXIMA reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    ATIVO_MAXIMO    reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    SETOR_MAXIMO    reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    FREQUENCIA      reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    TOLERANCIA      reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    METODO          reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    ALOCACAO        reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    RESTRICOES      reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    CONCENTRACAO    reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    SETORIAL        reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    GEOGRAFICO      reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-    REBALANCEAMENTO reduce using rule 36 (command -> ANALISAR SEMICOLON .)
-
 
 state 41
 
-    (37) command -> GERAR_RELATORIO SEMICOLON .
+    (43) command -> ANALISAR SEMICOLON .
 
-    RBRACE          reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    ANALISAR        reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    GERAR_RELATORIO reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    IMPRIMIR        reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    SE              reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    ID              reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    NOME            reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    PERFIL          reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    OBJETIVO        reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    HORIZONTE_TEMPORAL reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    CAPITAL_TOTAL   reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    VOLATILIDADE_MAXIMA reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    ATIVO_MAXIMO    reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    SETOR_MAXIMO    reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    FREQUENCIA      reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    TOLERANCIA      reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    METODO          reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    ALOCACAO        reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    RESTRICOES      reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    CONCENTRACAO    reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    SETORIAL        reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    GEOGRAFICO      reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
-    REBALANCEAMENTO reduce using rule 37 (command -> GERAR_RELATORIO SEMICOLON .)
+    RBRACE          reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    ANALISAR        reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    GERAR_RELATORIO reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    IMPRIMIR        reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    SE              reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    ID              reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    ALOCACAO        reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    RESTRICOES      reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    CONCENTRACAO    reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    SETORIAL        reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    GEOGRAFICO      reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    REBALANCEAMENTO reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    NOME            reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    PERFIL          reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    OBJETIVO        reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    HORIZONTE_TEMPORAL reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    CAPITAL_TOTAL   reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    VOLATILIDADE_MAXIMA reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    ATIVO_MAXIMO    reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    SETOR_MAXIMO    reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    FREQUENCIA      reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    TOLERANCIA      reduce using rule 43 (command -> ANALISAR SEMICOLON .)
+    METODO          reduce using rule 43 (command -> ANALISAR SEMICOLON .)
 
 
 state 42
 
-    (38) command -> IMPRIMIR LPAREN . value RPAREN SEMICOLON
-    (24) value -> . NUMBER
-    (25) value -> . PERCENTAGE
-    (26) value -> . STRING
-    (27) value -> . ID
-    (28) value -> . NUMBER YEARS
+    (44) command -> GERAR_RELATORIO SEMICOLON .
 
-    NUMBER          shift and go to state 45
-    PERCENTAGE      shift and go to state 46
-    STRING          shift and go to state 47
-    ID              shift and go to state 48
+    RBRACE          reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    ANALISAR        reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    GERAR_RELATORIO reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    IMPRIMIR        reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    SE              reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    ID              reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    ALOCACAO        reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    RESTRICOES      reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    CONCENTRACAO    reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    SETORIAL        reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    GEOGRAFICO      reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    REBALANCEAMENTO reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    NOME            reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    PERFIL          reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    OBJETIVO        reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    HORIZONTE_TEMPORAL reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    CAPITAL_TOTAL   reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    VOLATILIDADE_MAXIMA reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    ATIVO_MAXIMO    reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    SETOR_MAXIMO    reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    FREQUENCIA      reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    TOLERANCIA      reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
+    METODO          reduce using rule 44 (command -> GERAR_RELATORIO SEMICOLON .)
 
-    value                          shift and go to state 50
 
 state 43
 
-    (39) conditional -> SE LPAREN . expression RPAREN LBRACE statements RBRACE
-    (40) expression -> . key relational_operator value
-    (11) key -> . ID
-    (12) key -> . NOME
-    (13) key -> . PERFIL
-    (14) key -> . OBJETIVO
-    (15) key -> . HORIZONTE_TEMPORAL
-    (16) key -> . CAPITAL_TOTAL
-    (17) key -> . VOLATILIDADE_MAXIMA
-    (18) key -> . TAXA_ADMINISTRATIVA_MAXIMA
-    (19) key -> . ATIVO_MAXIMO
-    (20) key -> . SETOR_MAXIMO
-    (21) key -> . FREQUENCIA
-    (22) key -> . TOLERANCIA
-    (23) key -> . METODO
+    (45) command -> IMPRIMIR LPAREN . value_list RPAREN SEMICOLON
+    (46) value_list -> . value_list COMMA value
+    (47) value_list -> . value
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
-    ID              shift and go to state 19
-    NOME            shift and go to state 20
-    PERFIL          shift and go to state 21
-    OBJETIVO        shift and go to state 22
-    HORIZONTE_TEMPORAL shift and go to state 23
-    CAPITAL_TOTAL   shift and go to state 24
-    VOLATILIDADE_MAXIMA shift and go to state 25
-    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 26
-    ATIVO_MAXIMO    shift and go to state 27
-    SETOR_MAXIMO    shift and go to state 28
-    FREQUENCIA      shift and go to state 29
-    TOLERANCIA      shift and go to state 30
-    METODO          shift and go to state 31
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
-    expression                     shift and go to state 51
-    key                            shift and go to state 52
+    value_list                     shift and go to state 53
+    value                          shift and go to state 54
+    field_name                     shift and go to state 50
 
 state 44
 
-    (10) assignment -> key ASSIGN value . SEMICOLON
+    (48) conditional -> SE LPAREN . expression RPAREN LBRACE statements RBRACE
+    (49) conditional -> SE LPAREN . expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE
+    (50) expression -> . key relational_operator value
+    (11) key -> . ID
+    (12) key -> . field_name
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
-    SEMICOLON       shift and go to state 53
+    ID              shift and go to state 19
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
+    expression                     shift and go to state 55
+    key                            shift and go to state 56
+    field_name                     shift and go to state 20
 
 state 45
 
-    (24) value -> NUMBER .
-    (28) value -> NUMBER . YEARS
+    (10) assignment -> key ASSIGN value . SEMICOLON
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
 
-    SEMICOLON       reduce using rule 24 (value -> NUMBER .)
-    RPAREN          reduce using rule 24 (value -> NUMBER .)
-    YEARS           shift and go to state 54
+    SEMICOLON       shift and go to state 57
+    PLUS            shift and go to state 58
+    MINUS           shift and go to state 59
+    TIMES           shift and go to state 60
+    DIVIDE          shift and go to state 61
 
 
 state 46
 
-    (25) value -> PERCENTAGE .
+    (25) value -> NUMBER .
+    (30) value -> NUMBER . YEARS
 
-    SEMICOLON       reduce using rule 25 (value -> PERCENTAGE .)
-    RPAREN          reduce using rule 25 (value -> PERCENTAGE .)
+    SEMICOLON       reduce using rule 25 (value -> NUMBER .)
+    PLUS            reduce using rule 25 (value -> NUMBER .)
+    MINUS           reduce using rule 25 (value -> NUMBER .)
+    TIMES           reduce using rule 25 (value -> NUMBER .)
+    DIVIDE          reduce using rule 25 (value -> NUMBER .)
+    RPAREN          reduce using rule 25 (value -> NUMBER .)
+    COMMA           reduce using rule 25 (value -> NUMBER .)
+    YEARS           shift and go to state 62
 
 
 state 47
 
-    (26) value -> STRING .
+    (26) value -> PERCENTAGE .
 
-    SEMICOLON       reduce using rule 26 (value -> STRING .)
-    RPAREN          reduce using rule 26 (value -> STRING .)
+    SEMICOLON       reduce using rule 26 (value -> PERCENTAGE .)
+    PLUS            reduce using rule 26 (value -> PERCENTAGE .)
+    MINUS           reduce using rule 26 (value -> PERCENTAGE .)
+    TIMES           reduce using rule 26 (value -> PERCENTAGE .)
+    DIVIDE          reduce using rule 26 (value -> PERCENTAGE .)
+    RPAREN          reduce using rule 26 (value -> PERCENTAGE .)
+    COMMA           reduce using rule 26 (value -> PERCENTAGE .)
 
 
 state 48
 
-    (27) value -> ID .
+    (27) value -> STRING .
 
-    SEMICOLON       reduce using rule 27 (value -> ID .)
-    RPAREN          reduce using rule 27 (value -> ID .)
+    SEMICOLON       reduce using rule 27 (value -> STRING .)
+    PLUS            reduce using rule 27 (value -> STRING .)
+    MINUS           reduce using rule 27 (value -> STRING .)
+    TIMES           reduce using rule 27 (value -> STRING .)
+    DIVIDE          reduce using rule 27 (value -> STRING .)
+    RPAREN          reduce using rule 27 (value -> STRING .)
+    COMMA           reduce using rule 27 (value -> STRING .)
 
 
 state 49
 
-    (29) section -> section_name LBRACE statements . RBRACE
+    (28) value -> ID .
+
+    SEMICOLON       reduce using rule 28 (value -> ID .)
+    PLUS            reduce using rule 28 (value -> ID .)
+    MINUS           reduce using rule 28 (value -> ID .)
+    TIMES           reduce using rule 28 (value -> ID .)
+    DIVIDE          reduce using rule 28 (value -> ID .)
+    RPAREN          reduce using rule 28 (value -> ID .)
+    COMMA           reduce using rule 28 (value -> ID .)
+
+
+state 50
+
+    (29) value -> field_name .
+
+    SEMICOLON       reduce using rule 29 (value -> field_name .)
+    PLUS            reduce using rule 29 (value -> field_name .)
+    MINUS           reduce using rule 29 (value -> field_name .)
+    TIMES           reduce using rule 29 (value -> field_name .)
+    DIVIDE          reduce using rule 29 (value -> field_name .)
+    RPAREN          reduce using rule 29 (value -> field_name .)
+    COMMA           reduce using rule 29 (value -> field_name .)
+
+
+state 51
+
+    (35) value -> LPAREN . value RPAREN
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
+
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
+
+    value                          shift and go to state 63
+    field_name                     shift and go to state 50
+
+state 52
+
+    (36) section -> section_name LBRACE statements . RBRACE
     (3) statements -> statements . statement
     (6) statement -> . assignment
     (7) statement -> . section
     (8) statement -> . command
     (9) statement -> . conditional
     (10) assignment -> . key ASSIGN value SEMICOLON
-    (29) section -> . section_name LBRACE statements RBRACE
-    (36) command -> . ANALISAR SEMICOLON
-    (37) command -> . GERAR_RELATORIO SEMICOLON
-    (38) command -> . IMPRIMIR LPAREN value RPAREN SEMICOLON
-    (39) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE
+    (36) section -> . section_name LBRACE statements RBRACE
+    (43) command -> . ANALISAR SEMICOLON
+    (44) command -> . GERAR_RELATORIO SEMICOLON
+    (45) command -> . IMPRIMIR LPAREN value_list RPAREN SEMICOLON
+    (48) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE
+    (49) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE
     (11) key -> . ID
-    (12) key -> . NOME
-    (13) key -> . PERFIL
-    (14) key -> . OBJETIVO
-    (15) key -> . HORIZONTE_TEMPORAL
-    (16) key -> . CAPITAL_TOTAL
-    (17) key -> . VOLATILIDADE_MAXIMA
-    (18) key -> . TAXA_ADMINISTRATIVA_MAXIMA
-    (19) key -> . ATIVO_MAXIMO
-    (20) key -> . SETOR_MAXIMO
-    (21) key -> . FREQUENCIA
-    (22) key -> . TOLERANCIA
-    (23) key -> . METODO
-    (30) section_name -> . ALOCACAO
-    (31) section_name -> . RESTRICOES
-    (32) section_name -> . CONCENTRACAO
-    (33) section_name -> . SETORIAL
-    (34) section_name -> . GEOGRAFICO
-    (35) section_name -> . REBALANCEAMENTO
+    (12) key -> . field_name
+    (37) section_name -> . ALOCACAO
+    (38) section_name -> . RESTRICOES
+    (39) section_name -> . CONCENTRACAO
+    (40) section_name -> . SETORIAL
+    (41) section_name -> . GEOGRAFICO
+    (42) section_name -> . REBALANCEAMENTO
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
-    RBRACE          shift and go to state 55
+    RBRACE          shift and go to state 64
     ANALISAR        shift and go to state 15
     GERAR_RELATORIO shift and go to state 16
     IMPRIMIR        shift and go to state 17
     SE              shift and go to state 18
     ID              shift and go to state 19
-    NOME            shift and go to state 20
-    PERFIL          shift and go to state 21
-    OBJETIVO        shift and go to state 22
-    HORIZONTE_TEMPORAL shift and go to state 23
-    CAPITAL_TOTAL   shift and go to state 24
-    VOLATILIDADE_MAXIMA shift and go to state 25
-    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 26
-    ATIVO_MAXIMO    shift and go to state 27
-    SETOR_MAXIMO    shift and go to state 28
-    FREQUENCIA      shift and go to state 29
-    TOLERANCIA      shift and go to state 30
-    METODO          shift and go to state 31
-    ALOCACAO        shift and go to state 32
-    RESTRICOES      shift and go to state 33
-    CONCENTRACAO    shift and go to state 34
-    SETORIAL        shift and go to state 35
-    GEOGRAFICO      shift and go to state 36
-    REBALANCEAMENTO shift and go to state 37
+    ALOCACAO        shift and go to state 21
+    RESTRICOES      shift and go to state 22
+    CONCENTRACAO    shift and go to state 23
+    SETORIAL        shift and go to state 24
+    GEOGRAFICO      shift and go to state 25
+    REBALANCEAMENTO shift and go to state 26
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
     section_name                   shift and go to state 14
     statement                      shift and go to state 8
@@ -968,41 +1235,61 @@ state 49
     command                        shift and go to state 11
     conditional                    shift and go to state 12
     key                            shift and go to state 13
-
-state 50
-
-    (38) command -> IMPRIMIR LPAREN value . RPAREN SEMICOLON
-
-    RPAREN          shift and go to state 56
-
-
-state 51
-
-    (39) conditional -> SE LPAREN expression . RPAREN LBRACE statements RBRACE
-
-    RPAREN          shift and go to state 57
-
-
-state 52
-
-    (40) expression -> key . relational_operator value
-    (41) relational_operator -> . EQ
-    (42) relational_operator -> . NE
-    (43) relational_operator -> . LT
-    (44) relational_operator -> . GT
-    (45) relational_operator -> . LE
-    (46) relational_operator -> . GE
-
-    EQ              shift and go to state 59
-    NE              shift and go to state 60
-    LT              shift and go to state 61
-    GT              shift and go to state 62
-    LE              shift and go to state 63
-    GE              shift and go to state 64
-
-    relational_operator            shift and go to state 58
+    field_name                     shift and go to state 20
 
 state 53
+
+    (45) command -> IMPRIMIR LPAREN value_list . RPAREN SEMICOLON
+    (46) value_list -> value_list . COMMA value
+
+    RPAREN          shift and go to state 65
+    COMMA           shift and go to state 66
+
+
+state 54
+
+    (47) value_list -> value .
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
+
+    RPAREN          reduce using rule 47 (value_list -> value .)
+    COMMA           reduce using rule 47 (value_list -> value .)
+    PLUS            shift and go to state 58
+    MINUS           shift and go to state 59
+    TIMES           shift and go to state 60
+    DIVIDE          shift and go to state 61
+
+
+state 55
+
+    (48) conditional -> SE LPAREN expression . RPAREN LBRACE statements RBRACE
+    (49) conditional -> SE LPAREN expression . RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE
+
+    RPAREN          shift and go to state 67
+
+
+state 56
+
+    (50) expression -> key . relational_operator value
+    (51) relational_operator -> . EQ
+    (52) relational_operator -> . NE
+    (53) relational_operator -> . LT
+    (54) relational_operator -> . GT
+    (55) relational_operator -> . LE
+    (56) relational_operator -> . GE
+
+    EQ              shift and go to state 69
+    NE              shift and go to state 70
+    LT              shift and go to state 71
+    GT              shift and go to state 72
+    LE              shift and go to state 73
+    GE              shift and go to state 74
+
+    relational_operator            shift and go to state 68
+
+state 57
 
     (10) assignment -> key ASSIGN value SEMICOLON .
 
@@ -1012,6 +1299,12 @@ state 53
     IMPRIMIR        reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
     SE              reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
     ID              reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
+    ALOCACAO        reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
+    RESTRICOES      reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
+    CONCENTRACAO    reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
+    SETORIAL        reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
+    GEOGRAFICO      reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
+    REBALANCEAMENTO reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
     NOME            reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
     PERFIL          reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
     OBJETIVO        reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
@@ -1024,175 +1317,658 @@ state 53
     FREQUENCIA      reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
     TOLERANCIA      reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
     METODO          reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
-    ALOCACAO        reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
-    RESTRICOES      reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
-    CONCENTRACAO    reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
-    SETORIAL        reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
-    GEOGRAFICO      reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
-    REBALANCEAMENTO reduce using rule 10 (assignment -> key ASSIGN value SEMICOLON .)
-
-
-state 54
-
-    (28) value -> NUMBER YEARS .
-
-    SEMICOLON       reduce using rule 28 (value -> NUMBER YEARS .)
-    RPAREN          reduce using rule 28 (value -> NUMBER YEARS .)
-
-
-state 55
-
-    (29) section -> section_name LBRACE statements RBRACE .
-
-    RBRACE          reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    ANALISAR        reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    GERAR_RELATORIO reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    IMPRIMIR        reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    SE              reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    ID              reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    NOME            reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    PERFIL          reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    OBJETIVO        reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    HORIZONTE_TEMPORAL reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    CAPITAL_TOTAL   reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    VOLATILIDADE_MAXIMA reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    ATIVO_MAXIMO    reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    SETOR_MAXIMO    reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    FREQUENCIA      reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    TOLERANCIA      reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    METODO          reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    ALOCACAO        reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    RESTRICOES      reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    CONCENTRACAO    reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    SETORIAL        reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    GEOGRAFICO      reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-    REBALANCEAMENTO reduce using rule 29 (section -> section_name LBRACE statements RBRACE .)
-
-
-state 56
-
-    (38) command -> IMPRIMIR LPAREN value RPAREN . SEMICOLON
-
-    SEMICOLON       shift and go to state 65
-
-
-state 57
-
-    (39) conditional -> SE LPAREN expression RPAREN . LBRACE statements RBRACE
-
-    LBRACE          shift and go to state 66
 
 
 state 58
 
-    (40) expression -> key relational_operator . value
-    (24) value -> . NUMBER
-    (25) value -> . PERCENTAGE
-    (26) value -> . STRING
-    (27) value -> . ID
-    (28) value -> . NUMBER YEARS
+    (31) value -> value PLUS . value
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
-    NUMBER          shift and go to state 45
-    PERCENTAGE      shift and go to state 46
-    STRING          shift and go to state 47
-    ID              shift and go to state 48
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
-    value                          shift and go to state 67
+    value                          shift and go to state 75
+    field_name                     shift and go to state 50
 
 state 59
 
-    (41) relational_operator -> EQ .
+    (32) value -> value MINUS . value
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
-    NUMBER          reduce using rule 41 (relational_operator -> EQ .)
-    PERCENTAGE      reduce using rule 41 (relational_operator -> EQ .)
-    STRING          reduce using rule 41 (relational_operator -> EQ .)
-    ID              reduce using rule 41 (relational_operator -> EQ .)
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
+    value                          shift and go to state 76
+    field_name                     shift and go to state 50
 
 state 60
 
-    (42) relational_operator -> NE .
+    (33) value -> value TIMES . value
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
-    NUMBER          reduce using rule 42 (relational_operator -> NE .)
-    PERCENTAGE      reduce using rule 42 (relational_operator -> NE .)
-    STRING          reduce using rule 42 (relational_operator -> NE .)
-    ID              reduce using rule 42 (relational_operator -> NE .)
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
+    value                          shift and go to state 77
+    field_name                     shift and go to state 50
 
 state 61
 
-    (43) relational_operator -> LT .
+    (34) value -> value DIVIDE . value
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
-    NUMBER          reduce using rule 43 (relational_operator -> LT .)
-    PERCENTAGE      reduce using rule 43 (relational_operator -> LT .)
-    STRING          reduce using rule 43 (relational_operator -> LT .)
-    ID              reduce using rule 43 (relational_operator -> LT .)
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
+    value                          shift and go to state 78
+    field_name                     shift and go to state 50
 
 state 62
 
-    (44) relational_operator -> GT .
+    (30) value -> NUMBER YEARS .
 
-    NUMBER          reduce using rule 44 (relational_operator -> GT .)
-    PERCENTAGE      reduce using rule 44 (relational_operator -> GT .)
-    STRING          reduce using rule 44 (relational_operator -> GT .)
-    ID              reduce using rule 44 (relational_operator -> GT .)
+    SEMICOLON       reduce using rule 30 (value -> NUMBER YEARS .)
+    PLUS            reduce using rule 30 (value -> NUMBER YEARS .)
+    MINUS           reduce using rule 30 (value -> NUMBER YEARS .)
+    TIMES           reduce using rule 30 (value -> NUMBER YEARS .)
+    DIVIDE          reduce using rule 30 (value -> NUMBER YEARS .)
+    RPAREN          reduce using rule 30 (value -> NUMBER YEARS .)
+    COMMA           reduce using rule 30 (value -> NUMBER YEARS .)
 
 
 state 63
 
-    (45) relational_operator -> LE .
+    (35) value -> LPAREN value . RPAREN
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
 
-    NUMBER          reduce using rule 45 (relational_operator -> LE .)
-    PERCENTAGE      reduce using rule 45 (relational_operator -> LE .)
-    STRING          reduce using rule 45 (relational_operator -> LE .)
-    ID              reduce using rule 45 (relational_operator -> LE .)
+    RPAREN          shift and go to state 79
+    PLUS            shift and go to state 58
+    MINUS           shift and go to state 59
+    TIMES           shift and go to state 60
+    DIVIDE          shift and go to state 61
 
 
 state 64
 
-    (46) relational_operator -> GE .
+    (36) section -> section_name LBRACE statements RBRACE .
 
-    NUMBER          reduce using rule 46 (relational_operator -> GE .)
-    PERCENTAGE      reduce using rule 46 (relational_operator -> GE .)
-    STRING          reduce using rule 46 (relational_operator -> GE .)
-    ID              reduce using rule 46 (relational_operator -> GE .)
+    RBRACE          reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    ANALISAR        reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    GERAR_RELATORIO reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    IMPRIMIR        reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    SE              reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    ID              reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    ALOCACAO        reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    RESTRICOES      reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    CONCENTRACAO    reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    SETORIAL        reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    GEOGRAFICO      reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    REBALANCEAMENTO reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    NOME            reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    PERFIL          reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    OBJETIVO        reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    HORIZONTE_TEMPORAL reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    CAPITAL_TOTAL   reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    VOLATILIDADE_MAXIMA reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    ATIVO_MAXIMO    reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    SETOR_MAXIMO    reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    FREQUENCIA      reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    TOLERANCIA      reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
+    METODO          reduce using rule 36 (section -> section_name LBRACE statements RBRACE .)
 
 
 state 65
 
-    (38) command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .
+    (45) command -> IMPRIMIR LPAREN value_list RPAREN . SEMICOLON
 
-    RBRACE          reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    ANALISAR        reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    GERAR_RELATORIO reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    IMPRIMIR        reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    SE              reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    ID              reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    NOME            reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    PERFIL          reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    OBJETIVO        reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    HORIZONTE_TEMPORAL reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    CAPITAL_TOTAL   reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    VOLATILIDADE_MAXIMA reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    ATIVO_MAXIMO    reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    SETOR_MAXIMO    reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    FREQUENCIA      reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    TOLERANCIA      reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    METODO          reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    ALOCACAO        reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    RESTRICOES      reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    CONCENTRACAO    reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    SETORIAL        reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    GEOGRAFICO      reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
-    REBALANCEAMENTO reduce using rule 38 (command -> IMPRIMIR LPAREN value RPAREN SEMICOLON .)
+    SEMICOLON       shift and go to state 80
 
 
 state 66
 
-    (39) conditional -> SE LPAREN expression RPAREN LBRACE . statements RBRACE
+    (46) value_list -> value_list COMMA . value
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
+
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
+
+    value                          shift and go to state 81
+    field_name                     shift and go to state 50
+
+state 67
+
+    (48) conditional -> SE LPAREN expression RPAREN . LBRACE statements RBRACE
+    (49) conditional -> SE LPAREN expression RPAREN . LBRACE statements RBRACE SENAO LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 82
+
+
+state 68
+
+    (50) expression -> key relational_operator . value
+    (25) value -> . NUMBER
+    (26) value -> . PERCENTAGE
+    (27) value -> . STRING
+    (28) value -> . ID
+    (29) value -> . field_name
+    (30) value -> . NUMBER YEARS
+    (31) value -> . value PLUS value
+    (32) value -> . value MINUS value
+    (33) value -> . value TIMES value
+    (34) value -> . value DIVIDE value
+    (35) value -> . LPAREN value RPAREN
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
+
+    NUMBER          shift and go to state 46
+    PERCENTAGE      shift and go to state 47
+    STRING          shift and go to state 48
+    ID              shift and go to state 49
+    LPAREN          shift and go to state 51
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
+
+    value                          shift and go to state 83
+    field_name                     shift and go to state 50
+
+state 69
+
+    (51) relational_operator -> EQ .
+
+    NUMBER          reduce using rule 51 (relational_operator -> EQ .)
+    PERCENTAGE      reduce using rule 51 (relational_operator -> EQ .)
+    STRING          reduce using rule 51 (relational_operator -> EQ .)
+    ID              reduce using rule 51 (relational_operator -> EQ .)
+    LPAREN          reduce using rule 51 (relational_operator -> EQ .)
+    NOME            reduce using rule 51 (relational_operator -> EQ .)
+    PERFIL          reduce using rule 51 (relational_operator -> EQ .)
+    OBJETIVO        reduce using rule 51 (relational_operator -> EQ .)
+    HORIZONTE_TEMPORAL reduce using rule 51 (relational_operator -> EQ .)
+    CAPITAL_TOTAL   reduce using rule 51 (relational_operator -> EQ .)
+    VOLATILIDADE_MAXIMA reduce using rule 51 (relational_operator -> EQ .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 51 (relational_operator -> EQ .)
+    ATIVO_MAXIMO    reduce using rule 51 (relational_operator -> EQ .)
+    SETOR_MAXIMO    reduce using rule 51 (relational_operator -> EQ .)
+    FREQUENCIA      reduce using rule 51 (relational_operator -> EQ .)
+    TOLERANCIA      reduce using rule 51 (relational_operator -> EQ .)
+    METODO          reduce using rule 51 (relational_operator -> EQ .)
+
+
+state 70
+
+    (52) relational_operator -> NE .
+
+    NUMBER          reduce using rule 52 (relational_operator -> NE .)
+    PERCENTAGE      reduce using rule 52 (relational_operator -> NE .)
+    STRING          reduce using rule 52 (relational_operator -> NE .)
+    ID              reduce using rule 52 (relational_operator -> NE .)
+    LPAREN          reduce using rule 52 (relational_operator -> NE .)
+    NOME            reduce using rule 52 (relational_operator -> NE .)
+    PERFIL          reduce using rule 52 (relational_operator -> NE .)
+    OBJETIVO        reduce using rule 52 (relational_operator -> NE .)
+    HORIZONTE_TEMPORAL reduce using rule 52 (relational_operator -> NE .)
+    CAPITAL_TOTAL   reduce using rule 52 (relational_operator -> NE .)
+    VOLATILIDADE_MAXIMA reduce using rule 52 (relational_operator -> NE .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 52 (relational_operator -> NE .)
+    ATIVO_MAXIMO    reduce using rule 52 (relational_operator -> NE .)
+    SETOR_MAXIMO    reduce using rule 52 (relational_operator -> NE .)
+    FREQUENCIA      reduce using rule 52 (relational_operator -> NE .)
+    TOLERANCIA      reduce using rule 52 (relational_operator -> NE .)
+    METODO          reduce using rule 52 (relational_operator -> NE .)
+
+
+state 71
+
+    (53) relational_operator -> LT .
+
+    NUMBER          reduce using rule 53 (relational_operator -> LT .)
+    PERCENTAGE      reduce using rule 53 (relational_operator -> LT .)
+    STRING          reduce using rule 53 (relational_operator -> LT .)
+    ID              reduce using rule 53 (relational_operator -> LT .)
+    LPAREN          reduce using rule 53 (relational_operator -> LT .)
+    NOME            reduce using rule 53 (relational_operator -> LT .)
+    PERFIL          reduce using rule 53 (relational_operator -> LT .)
+    OBJETIVO        reduce using rule 53 (relational_operator -> LT .)
+    HORIZONTE_TEMPORAL reduce using rule 53 (relational_operator -> LT .)
+    CAPITAL_TOTAL   reduce using rule 53 (relational_operator -> LT .)
+    VOLATILIDADE_MAXIMA reduce using rule 53 (relational_operator -> LT .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 53 (relational_operator -> LT .)
+    ATIVO_MAXIMO    reduce using rule 53 (relational_operator -> LT .)
+    SETOR_MAXIMO    reduce using rule 53 (relational_operator -> LT .)
+    FREQUENCIA      reduce using rule 53 (relational_operator -> LT .)
+    TOLERANCIA      reduce using rule 53 (relational_operator -> LT .)
+    METODO          reduce using rule 53 (relational_operator -> LT .)
+
+
+state 72
+
+    (54) relational_operator -> GT .
+
+    NUMBER          reduce using rule 54 (relational_operator -> GT .)
+    PERCENTAGE      reduce using rule 54 (relational_operator -> GT .)
+    STRING          reduce using rule 54 (relational_operator -> GT .)
+    ID              reduce using rule 54 (relational_operator -> GT .)
+    LPAREN          reduce using rule 54 (relational_operator -> GT .)
+    NOME            reduce using rule 54 (relational_operator -> GT .)
+    PERFIL          reduce using rule 54 (relational_operator -> GT .)
+    OBJETIVO        reduce using rule 54 (relational_operator -> GT .)
+    HORIZONTE_TEMPORAL reduce using rule 54 (relational_operator -> GT .)
+    CAPITAL_TOTAL   reduce using rule 54 (relational_operator -> GT .)
+    VOLATILIDADE_MAXIMA reduce using rule 54 (relational_operator -> GT .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 54 (relational_operator -> GT .)
+    ATIVO_MAXIMO    reduce using rule 54 (relational_operator -> GT .)
+    SETOR_MAXIMO    reduce using rule 54 (relational_operator -> GT .)
+    FREQUENCIA      reduce using rule 54 (relational_operator -> GT .)
+    TOLERANCIA      reduce using rule 54 (relational_operator -> GT .)
+    METODO          reduce using rule 54 (relational_operator -> GT .)
+
+
+state 73
+
+    (55) relational_operator -> LE .
+
+    NUMBER          reduce using rule 55 (relational_operator -> LE .)
+    PERCENTAGE      reduce using rule 55 (relational_operator -> LE .)
+    STRING          reduce using rule 55 (relational_operator -> LE .)
+    ID              reduce using rule 55 (relational_operator -> LE .)
+    LPAREN          reduce using rule 55 (relational_operator -> LE .)
+    NOME            reduce using rule 55 (relational_operator -> LE .)
+    PERFIL          reduce using rule 55 (relational_operator -> LE .)
+    OBJETIVO        reduce using rule 55 (relational_operator -> LE .)
+    HORIZONTE_TEMPORAL reduce using rule 55 (relational_operator -> LE .)
+    CAPITAL_TOTAL   reduce using rule 55 (relational_operator -> LE .)
+    VOLATILIDADE_MAXIMA reduce using rule 55 (relational_operator -> LE .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 55 (relational_operator -> LE .)
+    ATIVO_MAXIMO    reduce using rule 55 (relational_operator -> LE .)
+    SETOR_MAXIMO    reduce using rule 55 (relational_operator -> LE .)
+    FREQUENCIA      reduce using rule 55 (relational_operator -> LE .)
+    TOLERANCIA      reduce using rule 55 (relational_operator -> LE .)
+    METODO          reduce using rule 55 (relational_operator -> LE .)
+
+
+state 74
+
+    (56) relational_operator -> GE .
+
+    NUMBER          reduce using rule 56 (relational_operator -> GE .)
+    PERCENTAGE      reduce using rule 56 (relational_operator -> GE .)
+    STRING          reduce using rule 56 (relational_operator -> GE .)
+    ID              reduce using rule 56 (relational_operator -> GE .)
+    LPAREN          reduce using rule 56 (relational_operator -> GE .)
+    NOME            reduce using rule 56 (relational_operator -> GE .)
+    PERFIL          reduce using rule 56 (relational_operator -> GE .)
+    OBJETIVO        reduce using rule 56 (relational_operator -> GE .)
+    HORIZONTE_TEMPORAL reduce using rule 56 (relational_operator -> GE .)
+    CAPITAL_TOTAL   reduce using rule 56 (relational_operator -> GE .)
+    VOLATILIDADE_MAXIMA reduce using rule 56 (relational_operator -> GE .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 56 (relational_operator -> GE .)
+    ATIVO_MAXIMO    reduce using rule 56 (relational_operator -> GE .)
+    SETOR_MAXIMO    reduce using rule 56 (relational_operator -> GE .)
+    FREQUENCIA      reduce using rule 56 (relational_operator -> GE .)
+    TOLERANCIA      reduce using rule 56 (relational_operator -> GE .)
+    METODO          reduce using rule 56 (relational_operator -> GE .)
+
+
+state 75
+
+    (31) value -> value PLUS value .
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
+
+    SEMICOLON       reduce using rule 31 (value -> value PLUS value .)
+    PLUS            reduce using rule 31 (value -> value PLUS value .)
+    MINUS           reduce using rule 31 (value -> value PLUS value .)
+    RPAREN          reduce using rule 31 (value -> value PLUS value .)
+    COMMA           reduce using rule 31 (value -> value PLUS value .)
+    TIMES           shift and go to state 60
+    DIVIDE          shift and go to state 61
+
+  ! TIMES           [ reduce using rule 31 (value -> value PLUS value .) ]
+  ! DIVIDE          [ reduce using rule 31 (value -> value PLUS value .) ]
+  ! PLUS            [ shift and go to state 58 ]
+  ! MINUS           [ shift and go to state 59 ]
+
+
+state 76
+
+    (32) value -> value MINUS value .
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
+
+    SEMICOLON       reduce using rule 32 (value -> value MINUS value .)
+    PLUS            reduce using rule 32 (value -> value MINUS value .)
+    MINUS           reduce using rule 32 (value -> value MINUS value .)
+    RPAREN          reduce using rule 32 (value -> value MINUS value .)
+    COMMA           reduce using rule 32 (value -> value MINUS value .)
+    TIMES           shift and go to state 60
+    DIVIDE          shift and go to state 61
+
+  ! TIMES           [ reduce using rule 32 (value -> value MINUS value .) ]
+  ! DIVIDE          [ reduce using rule 32 (value -> value MINUS value .) ]
+  ! PLUS            [ shift and go to state 58 ]
+  ! MINUS           [ shift and go to state 59 ]
+
+
+state 77
+
+    (33) value -> value TIMES value .
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
+
+    SEMICOLON       reduce using rule 33 (value -> value TIMES value .)
+    PLUS            reduce using rule 33 (value -> value TIMES value .)
+    MINUS           reduce using rule 33 (value -> value TIMES value .)
+    TIMES           reduce using rule 33 (value -> value TIMES value .)
+    DIVIDE          reduce using rule 33 (value -> value TIMES value .)
+    RPAREN          reduce using rule 33 (value -> value TIMES value .)
+    COMMA           reduce using rule 33 (value -> value TIMES value .)
+
+  ! PLUS            [ shift and go to state 58 ]
+  ! MINUS           [ shift and go to state 59 ]
+  ! TIMES           [ shift and go to state 60 ]
+  ! DIVIDE          [ shift and go to state 61 ]
+
+
+state 78
+
+    (34) value -> value DIVIDE value .
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
+
+    SEMICOLON       reduce using rule 34 (value -> value DIVIDE value .)
+    PLUS            reduce using rule 34 (value -> value DIVIDE value .)
+    MINUS           reduce using rule 34 (value -> value DIVIDE value .)
+    TIMES           reduce using rule 34 (value -> value DIVIDE value .)
+    DIVIDE          reduce using rule 34 (value -> value DIVIDE value .)
+    RPAREN          reduce using rule 34 (value -> value DIVIDE value .)
+    COMMA           reduce using rule 34 (value -> value DIVIDE value .)
+
+  ! PLUS            [ shift and go to state 58 ]
+  ! MINUS           [ shift and go to state 59 ]
+  ! TIMES           [ shift and go to state 60 ]
+  ! DIVIDE          [ shift and go to state 61 ]
+
+
+state 79
+
+    (35) value -> LPAREN value RPAREN .
+
+    SEMICOLON       reduce using rule 35 (value -> LPAREN value RPAREN .)
+    PLUS            reduce using rule 35 (value -> LPAREN value RPAREN .)
+    MINUS           reduce using rule 35 (value -> LPAREN value RPAREN .)
+    TIMES           reduce using rule 35 (value -> LPAREN value RPAREN .)
+    DIVIDE          reduce using rule 35 (value -> LPAREN value RPAREN .)
+    RPAREN          reduce using rule 35 (value -> LPAREN value RPAREN .)
+    COMMA           reduce using rule 35 (value -> LPAREN value RPAREN .)
+
+
+state 80
+
+    (45) command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .
+
+    RBRACE          reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    ANALISAR        reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    GERAR_RELATORIO reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    IMPRIMIR        reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    SE              reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    ID              reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    ALOCACAO        reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    RESTRICOES      reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    CONCENTRACAO    reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    SETORIAL        reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    GEOGRAFICO      reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    REBALANCEAMENTO reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    NOME            reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    PERFIL          reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    OBJETIVO        reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    HORIZONTE_TEMPORAL reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    CAPITAL_TOTAL   reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    VOLATILIDADE_MAXIMA reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    ATIVO_MAXIMO    reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    SETOR_MAXIMO    reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    FREQUENCIA      reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    TOLERANCIA      reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+    METODO          reduce using rule 45 (command -> IMPRIMIR LPAREN value_list RPAREN SEMICOLON .)
+
+
+state 81
+
+    (46) value_list -> value_list COMMA value .
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
+
+    RPAREN          reduce using rule 46 (value_list -> value_list COMMA value .)
+    COMMA           reduce using rule 46 (value_list -> value_list COMMA value .)
+    PLUS            shift and go to state 58
+    MINUS           shift and go to state 59
+    TIMES           shift and go to state 60
+    DIVIDE          shift and go to state 61
+
+
+state 82
+
+    (48) conditional -> SE LPAREN expression RPAREN LBRACE . statements RBRACE
+    (49) conditional -> SE LPAREN expression RPAREN LBRACE . statements RBRACE SENAO LBRACE statements RBRACE
     (3) statements -> . statements statement
     (4) statements -> . empty
     (5) empty -> .
@@ -1203,6 +1979,12 @@ state 66
     IMPRIMIR        reduce using rule 5 (empty -> .)
     SE              reduce using rule 5 (empty -> .)
     ID              reduce using rule 5 (empty -> .)
+    ALOCACAO        reduce using rule 5 (empty -> .)
+    RESTRICOES      reduce using rule 5 (empty -> .)
+    CONCENTRACAO    reduce using rule 5 (empty -> .)
+    SETORIAL        reduce using rule 5 (empty -> .)
+    GEOGRAFICO      reduce using rule 5 (empty -> .)
+    REBALANCEAMENTO reduce using rule 5 (empty -> .)
     NOME            reduce using rule 5 (empty -> .)
     PERFIL          reduce using rule 5 (empty -> .)
     OBJETIVO        reduce using rule 5 (empty -> .)
@@ -1215,81 +1997,86 @@ state 66
     FREQUENCIA      reduce using rule 5 (empty -> .)
     TOLERANCIA      reduce using rule 5 (empty -> .)
     METODO          reduce using rule 5 (empty -> .)
-    ALOCACAO        reduce using rule 5 (empty -> .)
-    RESTRICOES      reduce using rule 5 (empty -> .)
-    CONCENTRACAO    reduce using rule 5 (empty -> .)
-    SETORIAL        reduce using rule 5 (empty -> .)
-    GEOGRAFICO      reduce using rule 5 (empty -> .)
-    REBALANCEAMENTO reduce using rule 5 (empty -> .)
 
-    statements                     shift and go to state 68
+    statements                     shift and go to state 84
     empty                          shift and go to state 6
 
-state 67
+state 83
 
-    (40) expression -> key relational_operator value .
+    (50) expression -> key relational_operator value .
+    (31) value -> value . PLUS value
+    (32) value -> value . MINUS value
+    (33) value -> value . TIMES value
+    (34) value -> value . DIVIDE value
 
-    RPAREN          reduce using rule 40 (expression -> key relational_operator value .)
+    RPAREN          reduce using rule 50 (expression -> key relational_operator value .)
+    PLUS            shift and go to state 58
+    MINUS           shift and go to state 59
+    TIMES           shift and go to state 60
+    DIVIDE          shift and go to state 61
 
 
-state 68
+state 84
 
-    (39) conditional -> SE LPAREN expression RPAREN LBRACE statements . RBRACE
+    (48) conditional -> SE LPAREN expression RPAREN LBRACE statements . RBRACE
+    (49) conditional -> SE LPAREN expression RPAREN LBRACE statements . RBRACE SENAO LBRACE statements RBRACE
     (3) statements -> statements . statement
     (6) statement -> . assignment
     (7) statement -> . section
     (8) statement -> . command
     (9) statement -> . conditional
     (10) assignment -> . key ASSIGN value SEMICOLON
-    (29) section -> . section_name LBRACE statements RBRACE
-    (36) command -> . ANALISAR SEMICOLON
-    (37) command -> . GERAR_RELATORIO SEMICOLON
-    (38) command -> . IMPRIMIR LPAREN value RPAREN SEMICOLON
-    (39) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE
+    (36) section -> . section_name LBRACE statements RBRACE
+    (43) command -> . ANALISAR SEMICOLON
+    (44) command -> . GERAR_RELATORIO SEMICOLON
+    (45) command -> . IMPRIMIR LPAREN value_list RPAREN SEMICOLON
+    (48) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE
+    (49) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE
     (11) key -> . ID
-    (12) key -> . NOME
-    (13) key -> . PERFIL
-    (14) key -> . OBJETIVO
-    (15) key -> . HORIZONTE_TEMPORAL
-    (16) key -> . CAPITAL_TOTAL
-    (17) key -> . VOLATILIDADE_MAXIMA
-    (18) key -> . TAXA_ADMINISTRATIVA_MAXIMA
-    (19) key -> . ATIVO_MAXIMO
-    (20) key -> . SETOR_MAXIMO
-    (21) key -> . FREQUENCIA
-    (22) key -> . TOLERANCIA
-    (23) key -> . METODO
-    (30) section_name -> . ALOCACAO
-    (31) section_name -> . RESTRICOES
-    (32) section_name -> . CONCENTRACAO
-    (33) section_name -> . SETORIAL
-    (34) section_name -> . GEOGRAFICO
-    (35) section_name -> . REBALANCEAMENTO
+    (12) key -> . field_name
+    (37) section_name -> . ALOCACAO
+    (38) section_name -> . RESTRICOES
+    (39) section_name -> . CONCENTRACAO
+    (40) section_name -> . SETORIAL
+    (41) section_name -> . GEOGRAFICO
+    (42) section_name -> . REBALANCEAMENTO
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
 
-    RBRACE          shift and go to state 69
+    RBRACE          shift and go to state 85
     ANALISAR        shift and go to state 15
     GERAR_RELATORIO shift and go to state 16
     IMPRIMIR        shift and go to state 17
     SE              shift and go to state 18
     ID              shift and go to state 19
-    NOME            shift and go to state 20
-    PERFIL          shift and go to state 21
-    OBJETIVO        shift and go to state 22
-    HORIZONTE_TEMPORAL shift and go to state 23
-    CAPITAL_TOTAL   shift and go to state 24
-    VOLATILIDADE_MAXIMA shift and go to state 25
-    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 26
-    ATIVO_MAXIMO    shift and go to state 27
-    SETOR_MAXIMO    shift and go to state 28
-    FREQUENCIA      shift and go to state 29
-    TOLERANCIA      shift and go to state 30
-    METODO          shift and go to state 31
-    ALOCACAO        shift and go to state 32
-    RESTRICOES      shift and go to state 33
-    CONCENTRACAO    shift and go to state 34
-    SETORIAL        shift and go to state 35
-    GEOGRAFICO      shift and go to state 36
-    REBALANCEAMENTO shift and go to state 37
+    ALOCACAO        shift and go to state 21
+    RESTRICOES      shift and go to state 22
+    CONCENTRACAO    shift and go to state 23
+    SETORIAL        shift and go to state 24
+    GEOGRAFICO      shift and go to state 25
+    REBALANCEAMENTO shift and go to state 26
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
 
     statement                      shift and go to state 8
     assignment                     shift and go to state 9
@@ -1298,33 +2085,178 @@ state 68
     conditional                    shift and go to state 12
     key                            shift and go to state 13
     section_name                   shift and go to state 14
+    field_name                     shift and go to state 20
 
-state 69
+state 85
 
-    (39) conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .
+    (48) conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .
+    (49) conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE . SENAO LBRACE statements RBRACE
 
-    RBRACE          reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    ANALISAR        reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    GERAR_RELATORIO reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    IMPRIMIR        reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    SE              reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    ID              reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    NOME            reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    PERFIL          reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    OBJETIVO        reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    HORIZONTE_TEMPORAL reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    CAPITAL_TOTAL   reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    VOLATILIDADE_MAXIMA reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    ATIVO_MAXIMO    reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    SETOR_MAXIMO    reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    FREQUENCIA      reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    TOLERANCIA      reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    METODO          reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    ALOCACAO        reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    RESTRICOES      reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    CONCENTRACAO    reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    SETORIAL        reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    GEOGRAFICO      reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
-    REBALANCEAMENTO reduce using rule 39 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    RBRACE          reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    ANALISAR        reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    GERAR_RELATORIO reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    IMPRIMIR        reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    SE              reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    ID              reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    ALOCACAO        reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    RESTRICOES      reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    CONCENTRACAO    reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    SETORIAL        reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    GEOGRAFICO      reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    REBALANCEAMENTO reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    NOME            reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    PERFIL          reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    OBJETIVO        reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    HORIZONTE_TEMPORAL reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    CAPITAL_TOTAL   reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    VOLATILIDADE_MAXIMA reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    ATIVO_MAXIMO    reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    SETOR_MAXIMO    reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    FREQUENCIA      reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    TOLERANCIA      reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    METODO          reduce using rule 48 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE .)
+    SENAO           shift and go to state 86
+
+
+state 86
+
+    (49) conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO . LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 87
+
+
+state 87
+
+    (49) conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE . statements RBRACE
+    (3) statements -> . statements statement
+    (4) statements -> . empty
+    (5) empty -> .
+
+    RBRACE          reduce using rule 5 (empty -> .)
+    ANALISAR        reduce using rule 5 (empty -> .)
+    GERAR_RELATORIO reduce using rule 5 (empty -> .)
+    IMPRIMIR        reduce using rule 5 (empty -> .)
+    SE              reduce using rule 5 (empty -> .)
+    ID              reduce using rule 5 (empty -> .)
+    ALOCACAO        reduce using rule 5 (empty -> .)
+    RESTRICOES      reduce using rule 5 (empty -> .)
+    CONCENTRACAO    reduce using rule 5 (empty -> .)
+    SETORIAL        reduce using rule 5 (empty -> .)
+    GEOGRAFICO      reduce using rule 5 (empty -> .)
+    REBALANCEAMENTO reduce using rule 5 (empty -> .)
+    NOME            reduce using rule 5 (empty -> .)
+    PERFIL          reduce using rule 5 (empty -> .)
+    OBJETIVO        reduce using rule 5 (empty -> .)
+    HORIZONTE_TEMPORAL reduce using rule 5 (empty -> .)
+    CAPITAL_TOTAL   reduce using rule 5 (empty -> .)
+    VOLATILIDADE_MAXIMA reduce using rule 5 (empty -> .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 5 (empty -> .)
+    ATIVO_MAXIMO    reduce using rule 5 (empty -> .)
+    SETOR_MAXIMO    reduce using rule 5 (empty -> .)
+    FREQUENCIA      reduce using rule 5 (empty -> .)
+    TOLERANCIA      reduce using rule 5 (empty -> .)
+    METODO          reduce using rule 5 (empty -> .)
+
+    statements                     shift and go to state 88
+    empty                          shift and go to state 6
+
+state 88
+
+    (49) conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements . RBRACE
+    (3) statements -> statements . statement
+    (6) statement -> . assignment
+    (7) statement -> . section
+    (8) statement -> . command
+    (9) statement -> . conditional
+    (10) assignment -> . key ASSIGN value SEMICOLON
+    (36) section -> . section_name LBRACE statements RBRACE
+    (43) command -> . ANALISAR SEMICOLON
+    (44) command -> . GERAR_RELATORIO SEMICOLON
+    (45) command -> . IMPRIMIR LPAREN value_list RPAREN SEMICOLON
+    (48) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE
+    (49) conditional -> . SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE
+    (11) key -> . ID
+    (12) key -> . field_name
+    (37) section_name -> . ALOCACAO
+    (38) section_name -> . RESTRICOES
+    (39) section_name -> . CONCENTRACAO
+    (40) section_name -> . SETORIAL
+    (41) section_name -> . GEOGRAFICO
+    (42) section_name -> . REBALANCEAMENTO
+    (13) field_name -> . NOME
+    (14) field_name -> . PERFIL
+    (15) field_name -> . OBJETIVO
+    (16) field_name -> . HORIZONTE_TEMPORAL
+    (17) field_name -> . CAPITAL_TOTAL
+    (18) field_name -> . VOLATILIDADE_MAXIMA
+    (19) field_name -> . TAXA_ADMINISTRATIVA_MAXIMA
+    (20) field_name -> . ATIVO_MAXIMO
+    (21) field_name -> . SETOR_MAXIMO
+    (22) field_name -> . FREQUENCIA
+    (23) field_name -> . TOLERANCIA
+    (24) field_name -> . METODO
+
+    RBRACE          shift and go to state 89
+    ANALISAR        shift and go to state 15
+    GERAR_RELATORIO shift and go to state 16
+    IMPRIMIR        shift and go to state 17
+    SE              shift and go to state 18
+    ID              shift and go to state 19
+    ALOCACAO        shift and go to state 21
+    RESTRICOES      shift and go to state 22
+    CONCENTRACAO    shift and go to state 23
+    SETORIAL        shift and go to state 24
+    GEOGRAFICO      shift and go to state 25
+    REBALANCEAMENTO shift and go to state 26
+    NOME            shift and go to state 27
+    PERFIL          shift and go to state 28
+    OBJETIVO        shift and go to state 29
+    HORIZONTE_TEMPORAL shift and go to state 30
+    CAPITAL_TOTAL   shift and go to state 31
+    VOLATILIDADE_MAXIMA shift and go to state 32
+    TAXA_ADMINISTRATIVA_MAXIMA shift and go to state 33
+    ATIVO_MAXIMO    shift and go to state 34
+    SETOR_MAXIMO    shift and go to state 35
+    FREQUENCIA      shift and go to state 36
+    TOLERANCIA      shift and go to state 37
+    METODO          shift and go to state 38
+
+    statement                      shift and go to state 8
+    assignment                     shift and go to state 9
+    section                        shift and go to state 10
+    command                        shift and go to state 11
+    conditional                    shift and go to state 12
+    key                            shift and go to state 13
+    section_name                   shift and go to state 14
+    field_name                     shift and go to state 20
+
+state 89
+
+    (49) conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .
+
+    RBRACE          reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    ANALISAR        reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    GERAR_RELATORIO reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    IMPRIMIR        reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    SE              reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    ID              reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    ALOCACAO        reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    RESTRICOES      reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    CONCENTRACAO    reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    SETORIAL        reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    GEOGRAFICO      reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    REBALANCEAMENTO reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    NOME            reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    PERFIL          reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    OBJETIVO        reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    HORIZONTE_TEMPORAL reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    CAPITAL_TOTAL   reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    VOLATILIDADE_MAXIMA reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    TAXA_ADMINISTRATIVA_MAXIMA reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    ATIVO_MAXIMO    reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    SETOR_MAXIMO    reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    FREQUENCIA      reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    TOLERANCIA      reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
+    METODO          reduce using rule 49 (conditional -> SE LPAREN expression RPAREN LBRACE statements RBRACE SENAO LBRACE statements RBRACE .)
 
